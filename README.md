@@ -1,54 +1,65 @@
 # Haven TV
 
-**A remote-first launcher for Android TV, with a home screen that adapts to who's watching.**
+**Music videos, queued for the way you listen.**
 
-[![CI](https://github.com/sudo-user101/haven-tv/actions/workflows/ci.yml/badge.svg)](https://github.com/sudo-user101/haven-tv/actions/workflows/ci.yml)
-[![License: GPL v3](https://img.shields.io/badge/license-GPLv3-blue.svg)](LICENSE)
+Haven is an Android TV launcher built around the remote. Preview a music video from the YouTube Music tile, press **Up** to go full screen, and see what’s coming next without leaving the video.
 
-![Haven TV home screen on Android TV, with a focused Plex tile and a full-screen preview](docs/screenshots/home.jpg)
+[**Download Launcher + Apex**](https://github.com/sudo-user101/haven-tv/releases/latest) · [Network security](#network-and-security) · [Build from source](#build-from-source)
 
-## Highlights
+![Haven’s full-screen music player with the Music Pill and a selectable three-song Up Next queue](docs/screenshots/music-queue.jpg)
 
-| Feature | What it does |
-| --- | --- |
-| **Cinematic dock** | Browse app previews with the D-pad and open a preview full screen with the Up button. |
-| **View modes** | Start with Just Me, Couple Mode, or Guest Mode. Add custom modes with their own music, video interests, and feedback. |
-| **Couple Mode** | Bring two liked-song libraries together, tune the listening mood, and add songs to play together. |
-| **Music Pill** | Switch mood and station, browse Up Next, replay liked songs, and see track titles in mixes with tracklists. |
-| **Apex** | Inspect memory, app activity and launcher frame timing on the TV. |
-| **AirPlay receiver** | Experimental local screen mirroring. Sender compatibility varies. Direct Safari media casting is still under development. |
+## The Music Pill
 
-## Screenshots
+See the song, artist, and listening mode at a glance. Open the Pill for playback progress, previous and next, like and dislike, station and mood, your queue, saved songs, and track info. The controls tuck away while the video plays.
 
-![Couple Mode settings with partner selection, shared songs, and grouped preferences](docs/screenshots/couple-mode.jpg)
+- **Pick the mood.** **Auto**, **Discover**, **Chill**, and **Party** shape a session. Stations let you stay with a genre or browse across your tastes.
+- **See what’s next.** Up Next shows three tracks with distinct title and artist lines. Move through the list with the remote and pick a track to play.
+- **Keep the good ones.** The heart opens **Today** and **All Liked Songs**, with dates and cached album artwork.
+- **Know what’s playing.** Supported mixes show the current song from the tracklist. The info panel shows track credits, release details, top songs, and related artists when available.
 
-_Captured on Android TV. Third-party artwork and app marks identify the services and content shown._
+| From the dock | Inside the player |
+| :--- | :--- |
+| ![YouTube Music tile focused with a Donell Jones music video preview](docs/screenshots/music-dock.jpg) | ![Track info with release details and top songs](docs/screenshots/music-info.jpg) |
 
-## How it works
+## A home screen built for the remote
 
-The dock maps apps to preview sources. View modes keep preferences and playback feedback separate. Music ranks playable candidates by the selected station, listening mood, and recent listening, then builds a short playback queue. Couple Mode combines the selected pair of libraries while keeping its own feedback.
+The dock changes the preview as you move through apps. Open a trailer full screen, switch apps with Home Switch, or pull up Control Center. Apex brings memory, frame timing, and app activity into view.
 
-| Component | Role |
-| --- | --- |
-| [Home Launcher](home-launcher) | Dock, previews, player, recommendations and settings |
-| [Home Switch](home-switch) | Remote shortcuts, app switcher and Control Center |
-| [AirPlay Receiver](airplay-receiver) | Local pairing, mirroring and playback |
-| [Apex](apex) | System activity and performance diagnostics |
+![Haven’s home screen with a full-screen television preview and app dock](docs/screenshots/home.jpg)
 
-## Build and test
+_Screenshots captured on Android TV. Video imagery and app marks identify the content and services shown._
 
-The project uses Java and the Android SDK command-line tools. Install JDK 17, zsh, Android platform-tools, SDK platform 30, build-tools 35.0.0, and NDK 27.2.12479018 for the receiver.
+## Network and security
+
+Haven is also a hands-on networking and Java project. The receiver and diagnostics expose engineering work that a launcher screenshot can’t show.
+
+| Area | What the code demonstrates |
+| :--- | :--- |
+| **LAN discovery** | Android network service discovery advertises experimental AirPlay and RAOP services over mDNS/DNS-SD. [Receiver service](airplay-receiver/src/com/homeswitch/airplay/ReceiverService.java) |
+| **Connection boundaries** | The receiver checks the sender address against local interfaces and excludes VPN interfaces from its local-network policy. [Network policy](airplay-receiver/src/com/homeswitch/airplay/NetPolicy.java) |
+| **Pairing and trust** | Pair verification checks the sender’s signature. Launcher and companion apps use Android signature-level permissions for privileged messages. [Pairing](airplay-receiver/src/com/homeswitch/airplay/Pairing.java) · [Launcher manifest](home-launcher/AndroidManifest.xml) |
+| **Network diagnostics** | Apex checks web endpoints, TLS certificate status, and Plex availability alongside device telemetry. [Apex monitoring](apex/src/com/homeswitch/apex/Watch.java) |
+| **Programming** | Java modules separate the launcher, remote controls, receiver, and diagnostics. Automated tests cover playback decisions, parser behavior, and network policy. [Test suite](scripts/test.sh) |
+
+Screen mirroring is experimental and sender compatibility varies. Direct Safari media casting is still in development.
+
+## Get Haven
+
+Download **Haven TV Launcher** and **Apex** from the same [release](https://github.com/sudo-user101/haven-tv/releases/latest). They’re separate Android apps signed with the same key. The full source also contains [Home Switch](home-switch) and the [AirPlay receiver](airplay-receiver).
+
+### Build from source
+
+Use JDK 17, zsh, Android platform-tools, SDK platform 30, build-tools 35.0.0, and NDK 27.2.12479018 for the receiver.
 
 ```sh
 sdkmanager "platforms;android-30" "build-tools;35.0.0" "ndk;27.2.12479018"
 ./scripts/test.sh
 ./home-launcher/build.sh
+./apex/build.sh
 ```
 
-The launcher APK is written to `home-launcher/build/home-launcher.apk`. To build a companion app, run its `build.sh` from the repository root. Use the same signing key for all four apps. The build keeps local signing material outside the repository. See [CI](.github/workflows/ci.yml) for the clean build of all four apps.
+See [CI](.github/workflows/ci.yml) for clean builds of all four apps. Maintained by [sudo-user101](https://github.com/sudo-user101) under the [GNU GPL v3](LICENSE).
 
-## Roadmap
+The next platform milestone is a bootable AOSP prototype with Haven as its home experience. [Haven OS roadmap](docs/HAVEN_OS.md)
 
-Haven runs as an Android TV launcher today. The next platform milestone is a bootable AOSP prototype with Haven as its home experience, followed by one supported hardware target. [Haven OS roadmap](docs/HAVEN_OS.md)
-
-Maintained by [sudo-user101](https://github.com/sudo-user101). Distributed under the [GNU GPL v3](LICENSE).
+*Also available in View Modes: Couple Mode blends two liked-song libraries and lets you add songs to play together.*
