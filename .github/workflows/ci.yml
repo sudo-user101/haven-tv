@@ -1,0 +1,81 @@
+# Haven (Bedroom TV) CI: secret scan, off-device tests, and a clean build of all four apps on Linux.
+# Nothing here touches a TV. APKs are signed with a throwaway key generated on the runner, so they
+# CANNOT be installed over the apps on a real TV (different signature) and are not uploaded.
+name: ci
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  secrets:
+    name: No secrets committed
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Refuse signing keys, passwords and credential files
+        run: |
+          bad=$(git ls-files | grep -E '\.(jks|keystore|p12|pem)$|(^|/)key\.pass$|(^|/)google\.json$|(^|/)keys\.json$|client_secret.*\.json$|(^|/)adbkey(\.pub)?$' || true)
+          if [ -n "$bad" ]; then echo "Secret-looking files are tracked:"; echo "$bad"; exit 1; fi
+      - name: Refuse API keys and tokens in tracked text
+        run: |
+          # Google API keys, Plex tokens, Tailscale keys, private key blocks.
+          if git grep -nIE 'AIza[0-9A-Za-z_-]{35}|X-Plex-Token=[0-9A-Za-z_-]{16,}|tskey-[a-z]+-[0-9A-Za-z]{10,}|-----BEGIN [A-Z ]*PRIVATE KEY-----' -- . ':!.github/workflows/ci.yml'; then
+            echo "Found what looks like a credential (above)."; exit 1
+          fi
+
+  test:
+    name: Off-device tests
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Install zsh (the scripts are zsh)
+        run: sudo apt-get update -q && sudo apt-get install -y -q zsh
+      - name: scripts/test.sh
+        run: zsh ./scripts/test.sh
+
+  build:
+    name: Build all four apps
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Install zsh
+        run: sudo apt-get update -q && sudo apt-get install -y -q zsh
+      - name: Android SDK packages (platform 30, build-tools 35, NDK 27.2)
+        run: |
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses >/dev/null || true
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-30" "build-tools;35.0.0" "ndk;27.2.12479018" >/dev/null
+      - name: Build (throwaway signing key, outside the checkout)
+        env:
+          BEDROOM_TV_KEYSTORE: ${{ runner.temp }}/ci-key/signing.jks
+        run: |
+          export ANDROID_SDK="$ANDROID_HOME"
+          for app in home-switch home-launcher airplay-receiver apex; do
+            echo "::group::$app"; zsh "./$app/build.sh"; echo "::endgroup::"
+          done
+      - name: Check the APKs
+        run: |
+          BT="$ANDROID_HOME/build-tools/35.0.0"
+          for apk in home-switch/build/home-switch.apk home-launcher/build/home-launcher.apk \
+                     airplay-receiver/build/airplay-receiver.apk apex/build/apex.apk; do
+            test -s "$apk"
+            "$BT/apksigner" verify "$apk"
+            "$BT/aapt2" dump badging "$apk" | head -1
+          done
+          unzip -l airplay-receiver/build/airplay-receiver.apk | grep -q 'lib/armeabi-v7a/libplayfair.so'

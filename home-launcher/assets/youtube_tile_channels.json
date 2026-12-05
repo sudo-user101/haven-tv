@@ -1,0 +1,21 @@
+[
+  ["award", "@RecordingAcademy", "Recording Academy / GRAMMYs"],
+  ["award", "@BETNetworks", "BETNetworks"],
+  ["award", "@MTV", "MTV"],
+  ["award", "@MTVVMAs", "MTV VMAs"],
+  ["award", "@AMAs", "American Music Awards"],
+  ["award", "@BRITs", "BRITs"],
+  ["interview", "@BreakfastClubPower1051FM", "Breakfast Club Power 105.1 FM"],
+  ["interview", "@HOT97", "HOT 97"],
+  ["interview", "@Complex", "Complex"],
+  ["interview", "@GQVideos", "GQ"],
+  ["interview", "@RollingStone", "Rolling Stone"],
+  ["interview", "@VanityFair", "Vanity Fair"],
+  ["interview", "@Genius", "Genius"],
+  ["label", "@UniversalMusicGroup", "Universal Music Group"],
+  ["label", "@SonyMusic", "Sony Music"],
+  ["label", "@warnermusic", "Warner Music"],
+  ["label", "@HYBELABELS", "HYBE LABELS"],
+  ["label", "@SMTOWN", "SMTOWN"],
+  ["label", "@jypentertainment", "JYP Entertainment"]
+]

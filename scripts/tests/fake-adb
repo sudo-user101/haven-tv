@@ -1,0 +1,45 @@
+#!/bin/zsh
+# A stand-in for adb used by undo-test.sh. Device state lives in $FAKE_TV (files):
+#   settings/<ns>/<key>   value          pkgs/<name>   "enabled" | "disabled"
+#   homes                 components that can be a home screen, in priority order
+#   home                  component chosen with set-home-activity
+#   reachable             present = device answers
+emulate -L zsh
+S=$FAKE_TV
+print -r -- "adb $*" >> $S/calls
+[[ $1 == connect ]] && exit 0
+[[ $1 == -s ]] && shift 2
+[[ -f $S/reachable ]] || { [[ $1 == get-state ]] && { echo "error: device not found" >&2; exit 1; }; exit 1; }
+case $1 in
+  get-state) echo device; exit 0 ;;
+  install)                             # adb install -r <apk>: package name from the APK file name
+    case ${3:t} in home-switch.apk) n=com.homeswitch.tv ;; home-launcher.apk) n=com.homeswitch.launcher ;;
+      airplay-receiver.apk) n=com.homeswitch.airplay ;; apex.apk) n=com.homeswitch.apex ;; *) exit 1 ;; esac
+    [[ -f $3 ]] || { echo "no such apk $3" >&2; exit 1; }
+    echo enabled > $S/pkgs/$n; echo Success; exit 0 ;;
+  uninstall) [[ -f $S/pkgs/$2 ]] && { rm $S/pkgs/$2; echo Success; exit 0; }; echo "Failure [DELETE_FAILED_INTERNAL_ERROR]"; exit 1 ;;
+  shell) shift ;;
+  *) echo "fake-adb: unsupported $1" >&2; exit 1 ;;
+esac
+eval "set -- $*"                       # re-split like the device shell does (honours quotes)
+installed_enabled() { [[ "$(cat $S/pkgs/$1 2>/dev/null)" == enabled ]]; }
+case "$1 $2" in
+  "settings get") f=$S/settings/$3/$4; [[ -f $f ]] && cat $f || echo null ;;
+  "settings put") mkdir -p $S/settings/$3; print -rn -- "$5" > $S/settings/$3/$4; print >> $S/settings/$3/$4 ;;
+  "settings delete") rm -f $S/settings/$3/$4 ;;
+  "pm list")
+    shift 3; en=0; [[ $1 == -e ]] && { en=1; shift; }
+    for p in $S/pkgs/*(N); do n=${p:t}; [[ $n == *$1* ]] || continue
+      (( en )) && [[ "$(cat $p)" != enabled ]] && continue; echo "package:$n"; done ;;
+  "pm enable") [[ -f $S/pkgs/$3 ]] && echo enabled > $S/pkgs/$3 || exit 1 ;;
+  "cmd package")
+    case $3 in
+      set-home-activity) installed_enabled ${4%%/*} || exit 1; echo $4 > $S/home ;;
+      resolve-activity)
+        h=$(cat $S/home 2>/dev/null); if [[ -n $h ]] && installed_enabled ${h%%/*}; then echo "priority=0"; echo $h; exit 0; fi
+        while read -r c; do installed_enabled ${c%%/*} && { echo "priority=0"; echo $c; exit 0; }; done < $S/homes
+        echo "No activity found" ;;
+    esac ;;
+  "pm grant"|"appops set"|"am broadcast"|"cmd notification") [[ -f $S/pkgs/${3} || $1 == am || $1 == cmd ]] || exit 1 ;;
+  *) echo "fake-adb: unsupported shell $*" >&2; exit 1 ;;
+esac

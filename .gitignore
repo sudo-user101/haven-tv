@@ -1,0 +1,27 @@
+# Build output
+build/
+build-native/
+*.apk
+*.dex
+# Secrets: never commit these
+*.jks
+*.keystore
+key.pass
+keys.json
+google.json
+client_secret*.json
+# Downloaded artwork and screenshots stay on the device
+*.png
+*.jpg
+!docs/**/*.png
+# OS / editor
+.DS_Store
+.idea/
+*.iml
+.vscode/
+
+# Apex uses the CyberNet Labs logo as its icon
+!apex/res/**/*.png
+
+# Reviewed project screenshots
+!docs/screenshots/*.jpg

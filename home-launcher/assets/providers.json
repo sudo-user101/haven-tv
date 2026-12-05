@@ -1,0 +1,908 @@
+{
+ "version": 1,
+ "providers": [
+  {
+   "name": "YouTube",
+   "kind": "creators",
+   "packages": [
+    "com.google.android.youtube.tv",
+    "com.google.android.youtube"
+   ],
+   "note": "Most-viewed recent videos from top creators",
+   "channels": [
+    {
+     "id": "UCyps-v4WNjWDnYRKmZ4BUGw",
+     "name": "Airrack"
+    },
+    {
+     "id": "UCbKWv2x9t6u8yZoB3KcPtnw",
+     "name": "Alan Becker"
+    },
+    {
+     "id": "UCe0TLA0EsQbE-MjuHXevj2A",
+     "name": "ATHLEAN-X™"
+    },
+    {
+     "id": "UCAiLfjNXkNv24uhpzUgPa6A",
+     "name": "Beast Philanthropy"
+    },
+    {
+     "id": "UCiGm_E4ZwYSHV3bcW1pnSeQ",
+     "name": "Billie Eilish"
+    },
+    {
+     "id": "UC56D-IHcUvLVFTX_8NpQMXg",
+     "name": "Brent Rivera"
+    },
+    {
+     "id": "UCtinbF-Q-fVthA0qrFQTgXQ",
+     "name": "CaseyNeistat"
+    },
+    {
+     "id": "UC2C_jShtL725hvbm1arSV9w",
+     "name": "CGP Grey"
+    },
+    {
+     "id": "UCamLstJyCa-t5gfZegxsFMw",
+     "name": "Colin and Samir"
+    },
+    {
+     "id": "UCSpFnDQr88xCZ80N-X7t0nQ",
+     "name": "Corridor Crew"
+    },
+    {
+     "id": "UCiYcA0gJzg855iSKMrX3oHg",
+     "name": "CoryxKenshin"
+    },
+    {
+     "id": "UCS5Oz6CHmeoF7vSad0qqXfw",
+     "name": "DanTDM"
+    },
+    {
+     "id": "UCVYamHliCI9rw1tHR1xbkfw",
+     "name": "Dave2D"
+    },
+    {
+     "id": "UCmh5gdwCx6lN7gEC20leNVA",
+     "name": "David Dobrik"
+    },
+    {
+     "id": "UC_hK9fOxyy_TM8FJGXIyG8Q",
+     "name": "Dhar Mann Studios"
+    },
+    {
+     "id": "UCTkXRDQl0luXxVQrRQvWS6w",
+     "name": "Dream"
+    },
+    {
+     "id": "UCjtkaY_1JrDw6uUtwvcPsTg",
+     "name": "Drew Gooden"
+    },
+    {
+     "id": "UCRijo3ddMTht_IHyNSNXpNQ",
+     "name": "Dude Perfect"
+    },
+    {
+     "id": "UC78cxCAcp7JfQPgKxYdyGrg",
+     "name": "emma chamberlain"
+    },
+    {
+     "id": "UCilwZiBBfI9X6yiZRzWty8Q",
+     "name": "FaZe Rug"
+    },
+    {
+     "id": "UCsBjURrPoezykLs9EqgamOA",
+     "name": "Fireship"
+    },
+    {
+     "id": "UC4PooiX37Pld1T8J5SYT-SQ",
+     "name": "Good Mythical Morning"
+    },
+    {
+     "id": "UCIEv3lZ_tNXHzL3ox-_uUGQ",
+     "name": "Gordon Ramsay"
+    },
+    {
+     "id": "UCuCkxoKLYO_EQ2GeFtbM_bw",
+     "name": "Half as Interesting"
+    },
+    {
+     "id": "UCey_c7U86mJGz1VJWH5CYPA",
+     "name": "iJustine"
+    },
+    {
+     "id": "UCWsDFcIhY2DBi3GB5uykGXA",
+     "name": "IShowSpeed"
+    },
+    {
+     "id": "UCYzPXprvl5Y-Sf0g4vX-m6g",
+     "name": "jacksepticeye"
+    },
+    {
+     "id": "UCPcFg7aBbaVzXoIKSNqwaww",
+     "name": "jacksfilms"
+    },
+    {
+     "id": "UCcgVECVN4OKV6DH1jLkqmcA",
+     "name": "Jake Paul"
+    },
+    {
+     "id": "UCWFKCr40YwOZQx8FHU_ZqqQ",
+     "name": "JerryRigEverything"
+    },
+    {
+     "id": "UCmGSJVG3mCRXVOP4yZrU1Dw",
+     "name": "Johnny Harris"
+    },
+    {
+     "id": "UChBEbMKI1eCcejTtmI32UEw",
+     "name": "Joshua Weissman"
+    },
+    {
+     "id": "UCzj25NxFjI5jJM8StIBOvPA",
+     "name": "jschlatt"
+    },
+    {
+     "id": "UCoEmptob-eEGKk18c2VplJg",
+     "name": "Kai Cenat"
+    },
+    {
+     "id": "UCm22FAXZMw1BaWeFszZxUKw",
+     "name": "Kitboga"
+    },
+    {
+     "id": "UCGmnsW623G1r-Chmo5RB4Yw",
+     "name": "KSI"
+    },
+    {
+     "id": "UC7zsxKqd5MicTf4VhS9Y74g",
+     "name": "Kurtis Conner"
+    },
+    {
+     "id": "UCsXVk37bltHxD1rDPwtNM8Q",
+     "name": "Kurzgesagt – In a Nutshell"
+    },
+    {
+     "id": "UCVbVao4QtBLarbX01DX9YRg",
+     "name": "Lasizwe Dambuza"
+    },
+    {
+     "id": "UC3XTzVzaHQEd30rQbuvCtTQ",
+     "name": "LastWeekTonight"
+    },
+    {
+     "id": "UCfm4y4rHF5HGrSr-qbvOwOg",
+     "name": "Lilly Singh"
+    },
+    {
+     "id": "UCXuqSBlHAE6Xw-yeJA0Tunw",
+     "name": "Linus Tech Tips"
+    },
+    {
+     "id": "UCxSz6JVYmzVhtkraHWZC7HQ",
+     "name": "Liza Koshy"
+    },
+    {
+     "id": "UCG8rbF3g2AMX70yOd8vqIZg",
+     "name": "Logan Paul"
+    },
+    {
+     "id": "UCrPseYLGpNygVi34QpGNqpA",
+     "name": "Ludwig"
+    },
+    {
+     "id": "UCY1kMZp36IQSyNx_9h4mpCg",
+     "name": "Mark Rober"
+    },
+    {
+     "id": "UCQmZ9BIYOBSkxL-eqqg5z-g",
+     "name": "MarkAngelComedy"
+    },
+    {
+     "id": "UC7_YxT-KID8kRbqZo7MyscQ",
+     "name": "Markiplier"
+    },
+    {
+     "id": "UCBJycsmduvYEL83R_U4JriQ",
+     "name": "Marques Brownlee"
+    },
+    {
+     "id": "UCd1fLoVFooPeWqCEYVUJZqg",
+     "name": "Matt Stonie"
+    },
+    {
+     "id": "UCtHaxi4GTYDpJgMSGy7AeSw",
+     "name": "Michael Reeves"
+    },
+    {
+     "id": "UCWhkEFN9UXdV2zFFZvP7O0A",
+     "name": "Mihlali N"
+    },
+    {
+     "id": "UCtPrkXdtCM5DACLufB9jbsA",
+     "name": "MrBallen"
+    },
+    {
+     "id": "UCX6OQ3DkcsbYNE6H8uQQuVA",
+     "name": "MrBeast"
+    },
+    {
+     "id": "UCIPPMRA040LQr5QPyJEbmXA",
+     "name": "MrBeast Gaming"
+    },
+    {
+     "id": "UCMiJRAwDNSNzuYeN2uWa0pA",
+     "name": "Mrwhosetheboss"
+    },
+    {
+     "id": "UCXGR70CkW_pXb8n52LzCCRw",
+     "name": "Mythical Kitchen"
+    },
+    {
+     "id": "UCJsUvAqDzczYv2UpFmu4PcA",
+     "name": "Nas Daily"
+    },
+    {
+     "id": "UCMyOj6fhvKFMjxUCp3b_3gA",
+     "name": "Nick DiGiovanni"
+    },
+    {
+     "id": "UCAW-NpUFkMyCNrvRSSGIvDQ",
+     "name": "Ninja"
+    },
+    {
+     "id": "UCq6VFHwMzcMXbuKyG7SQYIg",
+     "name": "penguinz0"
+    },
+    {
+     "id": "UC3DkFux8Iv-aYnTRWzwaiBA",
+     "name": "Peter McKinnon"
+    },
+    {
+     "id": "UC-lHJZR3Gqxm24_Vd_AJ5Yw",
+     "name": "PewDiePie"
+    },
+    {
+     "id": "UChXKjLEzAB1K7EZQey7Fm1Q",
+     "name": "Pokimane"
+    },
+    {
+     "id": "UCJZam2u1G0syq3kyqrCXrNw",
+     "name": "PrestonPlayz"
+    },
+    {
+     "id": "UCnmGIkw-KdI0W5siakKPKog",
+     "name": "Ryan Trahan"
+    },
+    {
+     "id": "UCqFzWxSCi39LnW1JKFR3efg",
+     "name": "Saturday Night Live"
+    },
+    {
+     "id": "UCoz3Kpu5lv-ALhR4h9bDvcw",
+     "name": "shroud"
+    },
+    {
+     "id": "UCDogdKl7t7NHzQ95aEwkdMw",
+     "name": "Sidemen"
+    },
+    {
+     "id": "UC6107grRI4m0o2-emgoDnAA",
+     "name": "SmarterEveryDay"
+    },
+    {
+     "id": "UCY30JRSgfhYXA6i6xX1erWg",
+     "name": "Smosh"
+    },
+    {
+     "id": "UCpB959t8iPrxQWj7G6n0ctQ",
+     "name": "SSSniperWolf"
+    },
+    {
+     "id": "UCbp9MyKCTEww4CxEzc_Tp0Q",
+     "name": "Stokes Twins"
+    },
+    {
+     "id": "UCFAiFyGs6oDiF1Nf-rRJpZA",
+     "name": "Technoblade"
+    },
+    {
+     "id": "UCAuUUnT6oDeKwE6v1NGQxug",
+     "name": "TED"
+    },
+    {
+     "id": "UCUK0HBIBWgM2c4vsPhkYY4w",
+     "name": "The Slow Mo Guys"
+    },
+    {
+     "id": "UC8-Th83bH_thdKZDJCrn88g",
+     "name": "The Tonight Show Starring Jimmy Fallon"
+    },
+    {
+     "id": "UCddiUEpeqJcYeBxX1IVBKvQ",
+     "name": "The Verge"
+    },
+    {
+     "id": "UC5AQEUAwCh1sGDvkQtkDWUQ",
+     "name": "Theo Von"
+    },
+    {
+     "id": "UCBa659QWEk1AI4Tg--mrJ2A",
+     "name": "Tom Scott"
+    },
+    {
+     "id": "UCAzKFALPuF_EPe-AEI0WFFw",
+     "name": "TwoSetViolin"
+    },
+    {
+     "id": "UCsTcErHg8oDvUnTzoqsYeNw",
+     "name": "Unbox Therapy"
+    },
+    {
+     "id": "UCwIWAbIeu0xI0ReKWOcw3eg",
+     "name": "Unspeakable"
+    },
+    {
+     "id": "UCWxlUwW9BgGISaakjGM37aw",
+     "name": "Valkyrae"
+    },
+    {
+     "id": "UCHnyfMqiRRG1u-2MsSQLbXA",
+     "name": "Veritasium"
+    },
+    {
+     "id": "UCLXo7UDZvByw2ixzpQCufnA",
+     "name": "Vox"
+    },
+    {
+     "id": "UC6nSFpj9HTCZ5t-N3Rm3-HA",
+     "name": "Vsauce"
+    },
+    {
+     "id": "UC9RM-iSvTu1uPJb8X5yp3EQ",
+     "name": "Wendover Productions"
+    },
+    {
+     "id": "UCvK4bOhULCpmLabd2pDMtnA",
+     "name": "Yes Theory"
+    },
+    {
+     "id": "UCq8DICunczvLuJJq414110A",
+     "name": "Zach King"
+    }
+   ]
+  },
+  {
+   "name": "Plex",
+   "kind": "trailers",
+   "packages": [
+    "com.plexapp.android"
+   ],
+   "note": "Top trailers from official studio and streaming channels",
+   "channels": [
+    {
+     "id": "UCWOA1ZGywLbqmigxE4Qlvuw",
+     "name": "Netflix"
+    },
+    {
+     "id": "UCQJWtTnAHhEG5w4uN0udnUQ",
+     "name": "Prime Video"
+    },
+    {
+     "id": "UCIrgJInjLS2BhlHOMDW7v0g",
+     "name": "Disney Plus"
+    },
+    {
+     "id": "UCx-KWLTKlB83hDI6UKECtJQ",
+     "name": "HBO Max"
+    },
+    {
+     "id": "UC1Myj674wRVXB9I4c6Hm5zA",
+     "name": "Apple TV"
+    },
+    {
+     "id": "UCq0OueAsdxH6b8nyAspwViw",
+     "name": "Universal Pictures"
+    },
+    {
+     "id": "UCz97F7dMxBNOfGYu3rx8aCw",
+     "name": "Sony Pictures Entertainment"
+    },
+    {
+     "id": "UCF9imwPMSGz4Vq1NiTWCC7g",
+     "name": "Paramount Pictures"
+    },
+    {
+     "id": "UC2-BeLxzUBSs0uSrmzWhJuQ",
+     "name": "20th Century Studios"
+    },
+    {
+     "id": "UCJ6nMHaJPZvsJ-HmUmj1SeA",
+     "name": "Lionsgate Movies"
+    },
+    {
+     "id": "UCuPivVjnfNo4mb3Oog_frZg",
+     "name": "A24"
+    },
+    {
+     "id": "UC_IRYSp4auq7hKLvziWVH6w",
+     "name": "Pixar"
+    },
+    {
+     "id": "UC_5niPa-d35gg88HaS7RrIw",
+     "name": "Disney"
+    },
+    {
+     "id": "UCE5mQnNl8Q4H2qcv4ikaXeA",
+     "name": "Hulu"
+    },
+    {
+     "id": "UCrRttZIypNTA1Mrfwo745Sg",
+     "name": "Paramount Plus"
+    },
+    {
+     "id": "UCi8e0iOVk1fEOogdfu4YgfA",
+     "name": "Rotten Tomatoes Trailers"
+    },
+    {
+     "id": "UCZGYJFUizSax-yElQaFDp5Q",
+     "name": "Star Wars"
+    },
+    {
+     "id": "UCU4SM3j_9TNWaSu8KdGV50g",
+     "name": "Focus Features"
+    },
+    {
+     "id": "UCpy5dRhZd-JbZP4NsrnLt1w",
+     "name": "NEON"
+    },
+    {
+     "id": "UCvC4D8onUfXzvjTOM-dBfEA",
+     "name": "Marvel Entertainment"
+    },
+    {
+     "id": "UCjmJDM5pRKbUlVIzDYYWb6g",
+     "name": "Warner Bros."
+    },
+    {
+     "id": "UCgKkNPU2Ib7_TcyAl8M2S-w",
+     "name": "Warner Bros. Entertainment"
+    },
+    {
+     "id": "UCiifkYAs_bq1pt_zbNAzYGg",
+     "name": "DC"
+    },
+    {
+     "id": "UCf5CjDJvsFvtVIhkfmKAwAA",
+     "name": "Amazon MGM Studios"
+    }
+   ]
+  },
+  {
+   "name": "SABC+",
+   "tmdbWatchNames": ["SABC+", "SABC Plus"],
+   "kind": "shows",
+   "packages": [
+    "tv.sabcplus.vod"
+   ],
+   "note": "Top 10 SABC shows by views on SABC's channels (HD thumbnails kept offline)",
+   "channels": [
+    {
+     "id": "UCVCwhCXyuzooCY-H2XLyinw",
+     "name": "SABC 1"
+    },
+    {
+     "id": "UCAVmHjQH2rGQ58MGEPlLSWA",
+     "name": "SABC 2"
+    },
+    {
+     "id": "UCw0I1R1ASg7Q2m5ds8I83Eg",
+     "name": "SABC 3"
+    }
+   ]
+  },
+  {
+   "name": "Xiaomi TV+",
+   "kind": "channel",
+   "packages": [
+    "com.mitv.tvhome.mitvplus"
+   ],
+   "mixTrailers": false,
+   "note": "Shows posted by the channels Xiaomi TV+ carries (Xiaomi's own YouTube channel posts nothing)",
+   "channels": [
+    {
+     "id": "UC8XKJQy-VSM-5WYdTg-0Jvw",
+     "name": "AfroLandTV"
+    },
+    {
+     "id": "UCAuUUnT6oDeKwE6v1NGQxug",
+     "name": "TED"
+    },
+    {
+     "id": "UCqf_rFCGLODeUcw3p_Abr-A",
+     "name": "Tastemade"
+    },
+    {
+     "id": "UCPDis9pjXuqyI7RYLJ-TTSA",
+     "name": "FailArmy"
+    },
+    {
+     "id": "UCIJ0lLcABPdYGp7pRMGccAQ",
+     "name": "People Are Awesome"
+    },
+    {
+     "id": "UCIALMKvObZNtJ6AmdCLP7Lg",
+     "name": "Bloomberg Television"
+    },
+    {
+     "id": "UCSrZ3UV4jOidv8ppoVuvW9Q",
+     "name": "euronews"
+    },
+    {
+     "id": "UChqUTb7kYRX8-EiaN3XFrSQ",
+     "name": "Reuters"
+    },
+    {
+     "id": "UCJcErqlzaBzFmAh2uIxeqxQ",
+     "name": "NHRA"
+    },
+    {
+     "id": "UCYi9TC1HC_U2kaRAK6I4FSQ",
+     "name": "Stingray Karaoke"
+    }
+   ],
+   "uploads": true,
+   "channelIds": [
+    {
+     "id": "UC8XKJQy-VSM-5WYdTg-0Jvw",
+     "name": "AfroLandTV"
+    },
+    {
+     "id": "UCAuUUnT6oDeKwE6v1NGQxug",
+     "name": "TED"
+    },
+    {
+     "id": "UCqf_rFCGLODeUcw3p_Abr-A",
+     "name": "Tastemade"
+    },
+    {
+     "id": "UCPDis9pjXuqyI7RYLJ-TTSA",
+     "name": "FailArmy"
+    },
+    {
+     "id": "UCIJ0lLcABPdYGp7pRMGccAQ",
+     "name": "People Are Awesome"
+    },
+    {
+     "id": "UCIALMKvObZNtJ6AmdCLP7Lg",
+     "name": "Bloomberg Television"
+    },
+    {
+     "id": "UCSrZ3UV4jOidv8ppoVuvW9Q",
+     "name": "euronews"
+    },
+    {
+     "id": "UChqUTb7kYRX8-EiaN3XFrSQ",
+     "name": "Reuters"
+    },
+    {
+     "id": "UCJcErqlzaBzFmAh2uIxeqxQ",
+     "name": "NHRA"
+    },
+    {
+     "id": "UCYi9TC1HC_U2kaRAK6I4FSQ",
+     "name": "Stingray Karaoke"
+    }
+   ]
+  },
+  {
+   "name": "Netflix",
+   "tmdbWatchNames": ["Netflix", "Netflix Standard with Ads"],
+   "kind": "channel",
+   "watchlistChannels": ["Netflix"],
+   "packages": [
+    "com.netflix.ninja",
+    "com.netflix.mediaclient"
+   ],
+   "channels": [
+    {
+     "id": "UCWOA1ZGywLbqmigxE4Qlvuw",
+     "name": "Netflix"
+    }
+   ]
+  },
+  {
+   "name": "Prime Video",
+   "tmdbWatchNames": ["Amazon Prime Video", "Amazon Prime Video with Ads", "Amazon Prime Video Free with Ads", "Prime Video"],
+   "kind": "channel",
+   "watchlistChannels": ["Prime Video"],
+   "packages": [
+    "com.amazon.amazonvideo.livingroom",
+    "com.amazon.avod.thirdpartyclient"
+   ],
+   "channels": [
+    {
+     "id": "UCQJWtTnAHhEG5w4uN0udnUQ",
+     "name": "Prime Video"
+    },
+    {
+     "id": "UCf5CjDJvsFvtVIhkfmKAwAA",
+     "name": "Amazon MGM Studios"
+    }
+   ]
+  },
+  {
+   "name": "Disney+",
+   "tmdbWatchNames": ["Disney Plus", "Disney+"],
+   "kind": "channel",
+   "watchlistChannels": ["Disney Plus"],
+   "packages": [
+    "com.disney.disneyplus",
+    "com.disneyplus.mea"
+   ],
+   "channels": [
+    {
+     "id": "UCIrgJInjLS2BhlHOMDW7v0g",
+     "name": "Disney Plus"
+    },
+    {
+     "id": "UCvC4D8onUfXzvjTOM-dBfEA",
+     "name": "Marvel Entertainment"
+    },
+    {
+     "id": "UCZGYJFUizSax-yElQaFDp5Q",
+     "name": "Star Wars"
+    },
+    {
+     "id": "UC_IRYSp4auq7hKLvziWVH6w",
+     "name": "Pixar"
+    }
+   ]
+  },
+  {
+   "name": "Max",
+   "tmdbWatchNames": ["Max", "HBO Max"],
+   "kind": "channel",
+   "watchlistChannels": ["HBO Max"],
+   "packages": [
+    "com.wbd.stream",
+    "com.hbo.hbonow",
+    "com.hbo.android.app"
+   ],
+   "channels": [
+    {
+     "id": "UCx-KWLTKlB83hDI6UKECtJQ",
+     "name": "HBO Max"
+    }
+   ]
+  },
+  {
+   "name": "Apple TV",
+   "tmdbWatchNames": ["Apple TV", "Apple TV+", "Apple TV Plus", "Apple TV Store"],
+   "kind": "channel",
+   "watchlistChannels": ["Apple TV"],
+   "packages": [
+    "com.apple.atve.androidtv.appletv",
+    "com.apple.atve.amazon.appletv"
+   ],
+   "channels": [
+    {
+     "id": "UC1Myj674wRVXB9I4c6Hm5zA",
+     "name": "Apple TV"
+    }
+   ]
+  },
+  {
+   "name": "Showmax",
+   "tmdbWatchNames": ["Showmax"],
+   "kind": "channel",
+   "watchlistChannels": ["showmax", "Showmax"],
+   "packages": [
+    "com.showmax.app"
+   ],
+   "channels": [
+    {
+     "id": "UCwmRaW86Mq95EQgzLPdio9w",
+     "name": "showmax"
+    },
+    {
+     "id": "UCrwTExTkzOhMYkisQRHC2rg",
+     "name": "Showmax"
+    }
+   ]
+  },
+  {
+   "name": "DStv",
+   "tmdbWatchNames": ["DStv", "DStv Stream"],
+   "kind": "channel",
+   "watchlistChannels": ["DStv Africa"],
+   "packages": [
+    "com.dstvmobile.android",
+    "com.dstv.now.android",
+    "com.multichoice.dstvapp"
+   ],
+   "channels": [
+    {
+     "id": "UCHAr9VZKZo49IaHhV_cscEw",
+     "name": "DStv Africa"
+    }
+   ]
+  },
+  {
+   "name": "Hulu",
+   "tmdbWatchNames": ["Hulu"],
+   "kind": "channel",
+   "watchlistChannels": ["Hulu"],
+   "packages": [
+    "com.hulu.livingroomplus",
+    "com.hulu.plus"
+   ],
+   "channels": [
+    {
+     "id": "UCE5mQnNl8Q4H2qcv4ikaXeA",
+     "name": "Hulu"
+    }
+   ]
+  },
+  {
+   "name": "Paramount+",
+   "tmdbWatchNames": ["Paramount Plus", "Paramount Plus Premium", "Paramount Plus Essential"],
+   "kind": "channel",
+   "watchlistChannels": ["Paramount Plus"],
+   "packages": [
+    "com.cbs.ott",
+    "com.cbs.app"
+   ],
+   "channels": [
+    {
+     "id": "UCrRttZIypNTA1Mrfwo745Sg",
+     "name": "Paramount Plus"
+    }
+   ]
+  },
+  {
+   "name": "Peacock",
+   "tmdbWatchNames": ["Peacock", "Peacock Premium", "Peacock Premium Plus"],
+   "kind": "channel",
+   "watchlistChannels": ["Peacock"],
+   "packages": [
+    "com.peacocktv.peacockandroid"
+   ],
+   "channels": [
+    {
+     "id": "UCPgMAS8woHJ_o_OZdTR7kcQ",
+     "name": "Peacock"
+    }
+   ]
+  },
+  {
+   "name": "Crunchyroll",
+   "tmdbWatchNames": ["Crunchyroll"],
+   "kind": "channel",
+   "watchlistChannels": ["Crunchyroll"],
+   "packages": [
+    "com.crunchyroll.crunchyroid"
+   ],
+   "channels": [
+    {
+     "id": "UC6pGDc4bFGD1_36IKv3FnYg",
+     "name": "Crunchyroll"
+    }
+   ]
+  },
+  {
+   "name": "Tubi",
+   "tmdbWatchNames": ["Tubi TV", "Tubi"],
+   "kind": "channel",
+   "watchlistChannels": ["Tubi"],
+   "packages": [
+    "com.tubitv"
+   ],
+   "channels": [
+    {
+     "id": "UCNDsk0uhSlG1-br1Ex2Rgfg",
+     "name": "Tubi"
+    }
+   ]
+  },
+  {
+   "name": "Pluto TV",
+   "tmdbWatchNames": ["Pluto TV"],
+   "kind": "channel",
+   "watchlistChannels": ["Pluto TV"],
+   "packages": [
+    "tv.pluto.android"
+   ],
+   "channels": [
+    {
+     "id": "UC5o3WrC46mHoVOnkmAo9h2g",
+     "name": "Pluto TV"
+    }
+   ]
+  },
+  {
+   "name": "MUBI",
+   "tmdbWatchNames": ["MUBI"],
+   "kind": "channel",
+   "watchlistChannels": ["MUBI"],
+   "packages": [
+    "com.mubi"
+   ],
+   "channels": [
+    {
+     "id": "UCb6-VM5UQ4Czj_d3m9EPGfg",
+     "name": "MUBI"
+    }
+   ]
+  },
+  {
+   "name": "Twitch",
+   "kind": "channel",
+   "packages": [
+    "tv.twitch.android.app",
+    "tv.twitch.android.viewer"
+   ],
+   "channels": [
+    {
+     "id": "UC_wb9FQkewAlh7i2bCB5FtQ",
+     "name": "Twitch"
+    }
+   ]
+  },
+  {
+   "name": "Spotify",
+   "kind": "channel",
+   "packages": [
+    "com.spotify.tv.android",
+    "com.spotify.music"
+   ],
+   "channels": [
+    {
+     "id": "UCRMqQWxCWE0VMvtUElm-rEA",
+     "name": "Spotify"
+    }
+   ]
+  },
+  {
+   "name": "YouTube Music",
+   "kind": "music",
+   "packages": [
+    "com.google.android.youtube.tvmusic"
+   ],
+   "channels": [
+    {
+     "id": "UCSf-NCzjwcnXErUBW_qeFvA",
+     "name": "Elevation Worship"
+    },
+    {
+     "id": "UCazIPE4aYxzcAjaBoSspLHw",
+     "name": "Major League DJz"
+    },
+    {
+     "id": "UCEzDdNqNkT-7rSfSGSr1hWg",
+     "name": "Burna Boy"
+    },
+    {
+     "id": "UCqECaJ8Gagnn7YCbPEzWH6g",
+     "name": "Taylor Swift"
+    }
+   ]
+  },
+  {
+   "name": "Rakuten TV",
+   "tmdbWatchNames": ["Rakuten TV"],
+   "kind": "channel",
+   "watchlistChannels": ["Rakuten TV UK"],
+   "packages": [
+    "tv.wuaki.apptv",
+    "tv.wuaki"
+   ],
+   "channels": [
+    {
+     "id": "UC0vmaqYEeRc4WoUCtn1kEJQ",
+     "name": "Rakuten TV UK"
+    }
+   ]
+  }
+ ]
+}

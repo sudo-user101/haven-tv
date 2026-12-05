@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.homeswitch.airplay" android:versionCode="10" android:versionName="0.10">
+    <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="30" />
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+    <uses-permission android:name="android.permission.CHANGE_WIFI_MULTICAST_STATE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <permission android:name="com.homeswitch.permission.CONTROL" android:protectionLevel="signature" />
+    <uses-feature android:name="android.software.leanback" android:required="false" />
+    <uses-feature android:name="android.hardware.touchscreen" android:required="false" />
+    <uses-permission android:name="com.homeswitch.permission.CONTROL" />
+
+    <application android:name="com.homeswitch.reliability.HavenApplication" android:label="Screen Mirroring" android:icon="@android:drawable/ic_menu_upload"
+        android:allowBackup="false" android:extractNativeLibs="true">
+        <activity android:name=".DirectMediaActivity" android:exported="false"
+            android:theme="@android:style/Theme.Black.NoTitleBar.Fullscreen" android:excludeFromRecents="true" />
+        <receiver android:name="com.homeswitch.reliability.CrashReportReceiver" android:exported="true"
+            android:permission="com.homeswitch.permission.CONTROL" />
+        <service android:name=".ReceiverService" android:exported="false" />
+        <receiver android:name=".IslandReceiver" android:exported="true"
+            android:permission="com.homeswitch.permission.CONTROL">
+            <intent-filter>
+                <action android:name="com.homeswitch.ISLAND_SYNC" />
+            </intent-filter>
+        </receiver>
+        <receiver android:name=".SessionReceiver" android:exported="true"
+            android:permission="com.homeswitch.permission.CONTROL" />
+        <receiver android:name=".BootReceiver" android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="com.homeswitch.airplay.START" />
+            </intent-filter>
+        </receiver>
+        <receiver android:name=".ConfigReceiver" android:exported="true"
+            android:permission="com.homeswitch.permission.CONTROL">
+            <intent-filter><action android:name="com.homeswitch.airplay.CONFIG" /></intent-filter>
+        </receiver>
+        <activity android:name=".CodeActivity" android:exported="false"
+            android:theme="@android:style/Theme.Black.NoTitleBar.Fullscreen"
+            android:launchMode="singleTop" android:excludeFromRecents="true" android:noHistory="true" />
+        <activity android:name=".MirrorActivity" android:exported="false"
+            android:theme="@android:style/Theme.Black.NoTitleBar.Fullscreen"
+            android:launchMode="singleTask" android:excludeFromRecents="true"
+            android:screenOrientation="landscape"
+            android:configChanges="orientation|screenSize|keyboardHidden|keyboard|navigation" />
+    </application>
+</manifest>

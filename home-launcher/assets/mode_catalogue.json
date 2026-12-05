@@ -1,0 +1,1229 @@
+{
+ "interests": [
+  {
+   "id": "kardashians",
+   "title": "The Kardashians",
+   "channels": [],
+   "finder": {
+    "queries": [
+     "Kardashians official clips Hulu",
+     "Keeping Up with the Kardashians E official highlights"
+    ],
+    "words": [
+     "kardashian",
+     "kardashians",
+     "kuwtk"
+    ]
+   }
+  },
+  {
+   "id": "netball",
+   "title": "Netball",
+   "channels": [],
+   "finder": {
+    "queries": [
+     "World Netball official highlights",
+     "Netball Super League match highlights",
+     "South Africa Proteas netball highlights"
+    ],
+    "words": [
+     "netball"
+    ]
+   }
+  },
+  {
+   "id": "tv-drama",
+   "title": "TV Drama",
+   "channels": [],
+   "finder": {
+    "queries": [
+     "TV drama series official recaps and clips",
+     "reality TV reunion official drama clips"
+    ],
+    "words": [
+     "drama",
+     "recap",
+     "reunion"
+    ]
+   }
+  },
+  {
+   "id": "faith",
+   "title": "Faith",
+   "description": "Worship, sermons and encouragement",
+   "channels": [
+    {
+     "id": "UCSf-NCzjwcnXErUBW_qeFvA",
+     "name": "Elevation Worship",
+     "handle": "@ElevationWorship"
+    },
+    {
+     "id": "UCeFWKvh1eNWWOq5pq2Z4rYg",
+     "name": "Maverick City Music",
+     "handle": "@MaverickCityMusic"
+    },
+    {
+     "id": "UC4q12NoPNySbVqwpw4iO5Vg",
+     "name": "Hillsong Worship",
+     "handle": "@HillsongWorship"
+    },
+    {
+     "id": "UCvxWyn4rfcI2H9APhfUIB1Q",
+     "name": "Joel Osteen",
+     "handle": "@JoelOsteen"
+    }
+   ]
+  },
+  {
+   "id": "personal-growth",
+   "title": "Personal Growth",
+   "description": "Mindset, purpose and big ideas",
+   "channels": [
+    {
+     "id": "UCAuUUnT6oDeKwE6v1NGQxug",
+     "name": "TED",
+     "handle": "@TED"
+    },
+    {
+     "id": "UCk2U-Oqn7RXf-ydPqfSxG5g",
+     "name": "Mel Robbins",
+     "handle": "@melrobbins"
+    },
+    {
+     "id": "UCbV60AGIHKz2xIGvbk0LLvg",
+     "name": "Jay Shetty",
+     "handle": "@JayShetty"
+    }
+   ],
+   "share": 0.12
+  },
+  {
+   "id": "fashion-beauty",
+   "title": "Fashion & Beauty",
+   "description": "Style, runway and beauty",
+   "channels": [
+    {
+     "id": "UCRXiA3h1no_PFkb1JCP0yMA",
+     "name": "Vogue",
+     "handle": "@Vogue"
+    },
+    {
+     "id": "UCzsF1ghKHeif7AmTNlRYAzQ",
+     "name": "Harper's BAZAAR",
+     "handle": "@harpersbazaar"
+    },
+    {
+     "id": "UCb0tMboxhHE8Jx6-nhJmRPw",
+     "name": "Allure",
+     "handle": "@Allure"
+    }
+   ]
+  },
+  {
+   "id": "home-design",
+   "title": "Home & Design",
+   "description": "Beautiful homes and makeovers",
+   "channels": [
+    {
+     "id": "UC0k238zFx-Z8xFH0sxCrPJg",
+     "name": "Architectural Digest",
+     "handle": "@Archdigest"
+    },
+    {
+     "id": "UCBiuljj5uaUVHbnTAzfvutg",
+     "name": "HGTV",
+     "handle": "@hgtv"
+    }
+   ]
+  },
+  {
+   "id": "cooking",
+   "title": "Cooking & Food",
+   "description": "Recipes and kitchens",
+   "channels": [
+    {
+     "id": "UCJFp8uSYCjXOMnkUyb3CQ3Q",
+     "name": "Tasty",
+     "handle": "@BuzzFeedTasty"
+    },
+    {
+     "id": "UCbpMy0Fg74eXXkvxJrtEn3w",
+     "name": "Bon Appétit",
+     "handle": "@bonappetit"
+    },
+    {
+     "id": "UCIEv3lZ_tNXHzL3ox-_uUGQ",
+     "name": "Gordon Ramsay",
+     "handle": "@gordonramsay"
+    }
+   ]
+  },
+  {
+   "id": "wellness",
+   "title": "Wellness",
+   "description": "Gentle movement and calm",
+   "channels": [
+    {
+     "id": "UCFKE7WVJfvaHW5q283SxchA",
+     "name": "Yoga With Adriene",
+     "handle": "@yogawithadriene"
+    },
+    {
+     "id": "UC3JhfsgFPLSLNEROQCdj-GQ",
+     "name": "Headspace",
+     "handle": "@Headspace"
+    }
+   ]
+  },
+  {
+   "id": "relationships",
+   "title": "Relationships",
+   "description": "Love, family and connection",
+   "channels": [
+    {
+     "id": "UCbV60AGIHKz2xIGvbk0LLvg",
+     "name": "Jay Shetty",
+     "handle": "@JayShetty"
+    },
+    {
+     "id": "UCNnnebGhmIJ8MQ4X1HwphRw",
+     "name": "The Official Steve Harvey",
+     "handle": "@SteveHarvey"
+    }
+   ]
+  },
+  {
+   "id": "books",
+   "title": "Books",
+   "description": "Authors and great reads",
+   "channels": [
+    {
+     "id": "UCKBnlTTgEnhIXv_c4LvvyMQ",
+     "name": "OWN",
+     "handle": "@OWN"
+    }
+   ]
+  },
+  {
+   "id": "music",
+   "title": "Music",
+   "description": "Performances and new music",
+   "channels": [
+    {
+     "id": "UCsVcseUYbYjldc-XgcsiEbg",
+     "name": "Billboard",
+     "handle": "@Billboard"
+    },
+    {
+     "id": "UC4eYXhJI4-7wSWc8UNRwD4A",
+     "name": "NPR Music",
+     "handle": "@NPRMusic"
+    }
+   ]
+  },
+  {
+   "id": "comedy",
+   "title": "Comedy",
+   "description": "Sketches and stand-up",
+   "channels": [
+    {
+     "id": "UCqFzWxSCi39LnW1JKFR3efg",
+     "name": "Saturday Night Live",
+     "handle": "@SaturdayNightLive"
+    },
+    {
+     "id": "UC8bTQzxgvKkXDAaWkeuUlkg",
+     "name": "Trevor Noah",
+     "handle": "@trevornoah"
+    },
+    {
+     "id": "UC8-Th83bH_thdKZDJCrn88g",
+     "name": "The Tonight Show Starring Jimmy Fallon",
+     "handle": "@FallonTonight"
+    }
+   ]
+  },
+  {
+   "id": "real-stories",
+   "title": "Real Stories",
+   "description": "Interviews and true stories",
+   "channels": [
+    {
+     "id": "UCsN32BtMd0IoByjJRNF12cw",
+     "name": "60 Minutes",
+     "handle": "@60minutes"
+    },
+    {
+     "id": "UCKBnlTTgEnhIXv_c4LvvyMQ",
+     "name": "OWN",
+     "handle": "@OWN"
+    }
+   ]
+  },
+  {
+   "id": "travel",
+   "title": "Travel",
+   "description": "Places worth seeing",
+   "channels": [
+    {
+     "id": "UCpVm7bg6pXKo1Pr6k5kxG9A",
+     "name": "National Geographic",
+     "handle": "@NatGeo"
+    },
+    {
+     "id": "UCPsil91i8gN0XLIbwl3vqsw",
+     "name": "Lonely Planet",
+     "handle": "@lonelyplanet"
+    }
+   ]
+  },
+  {
+   "id": "documentaries",
+   "title": "Documentaries",
+   "description": "Nature and history",
+   "channels": [
+    {
+     "id": "UCpVm7bg6pXKo1Pr6k5kxG9A",
+     "name": "National Geographic",
+     "handle": "@NatGeo"
+    },
+    {
+     "id": "UCwmZiChSryoWQCZMIQezgTg",
+     "name": "BBC Earth",
+     "handle": "@BBCEarth"
+    }
+   ]
+  },
+  {
+   "id": "kids-family",
+   "title": "Kids & Family",
+   "description": "For the whole family",
+   "channels": [
+    {
+     "id": "UCoookXUzPciGrEZEXmh4Jjg",
+     "name": "Sesame Street",
+     "handle": "@SesameStreet"
+    },
+    {
+     "id": "UC_IRYSp4auq7hKLvziWVH6w",
+     "name": "Pixar",
+     "handle": "@Pixar"
+    }
+   ]
+  },
+  {
+   "id": "news",
+   "title": "News",
+   "description": "Trusted news",
+   "channels": [
+    {
+     "id": "UC8yH-uI81UUtEMDsowQyx1g",
+     "name": "SABC News",
+     "handle": "@SABCDigitalNews"
+    },
+    {
+     "id": "UCI3RT5PGmdi1KVp9FG_CneA",
+     "name": "eNCA",
+     "handle": "@eNCAnews"
+    },
+    {
+     "id": "UC16niRr50-MSBwiO3YDb3RA",
+     "name": "BBC News",
+     "handle": "@BBCNews"
+    }
+   ]
+  },
+  {
+   "id": "sports",
+   "title": "Sports",
+   "description": "Highlights and moments",
+   "channels": [
+    {
+     "id": "UCiWLfSweyRNmLpgEHekhoAg",
+     "name": "ESPN",
+     "handle": "@ESPN"
+    }
+   ]
+  },
+  {
+   "id": "sa-tv",
+   "title": "South African TV",
+   "description": "Shows from home",
+   "channels": [
+    {
+     "id": "UCSEibSG6dlUJvkC40IpNMRQ",
+     "name": "MzansiMagicOfficial",
+     "handle": "@MzansiMagic"
+    },
+    {
+     "id": "UCrwTExTkzOhMYkisQRHC2rg",
+     "name": "Showmax",
+     "handle": "@ShowmaxOnline"
+    },
+    {
+     "id": "UCw0I1R1ASg7Q2m5ds8I83Eg",
+     "name": "SABC3",
+     "handle": "@SABC3"
+    }
+   ]
+  },
+  {
+   "id": "congo-news",
+   "title": "Congolese News",
+   "description": "What's happening in the DR Congo",
+   "channels": [
+    {
+     "id": "UCip2DNtZUPC82a_xLLTFcgA",
+     "name": "RTNC",
+     "handle": "@rtnc"
+    },
+    {
+     "id": "UC-kOE_QUhdbGGlJB_CExIHw",
+     "name": "TOP CONGO FM",
+     "handle": "@TOPCONGOFM"
+    },
+    {
+     "id": "UCr97x1eZC2B78Dke6DHRGqg",
+     "name": "ACTUALITE.CD",
+     "handle": "@ACTUALITECD"
+    }
+   ]
+  },
+  {
+   "id": "french-music",
+   "title": "French Music",
+   "description": "French pop, R&B and Afro-French",
+   "channels": [
+    {
+     "id": "UC-69vhXlCa3XHbF8JHCQHfg",
+     "name": "Aya Nakamura",
+     "handle": "@AyaNakamura"
+    },
+    {
+     "id": "UC8HMvOLE0etpO_eVjJ98bHA",
+     "name": "DADJU",
+     "handle": "@DADJU"
+    },
+    {
+     "id": "UCsIri75NOR8eQs8DhmAmyUw",
+     "name": "Tayc",
+     "handle": "@Tayc"
+    }
+   ]
+  },
+  {
+   "id": "nigerian-music",
+   "title": "Nigerian Music",
+   "description": "Afrobeats from Lagos to the world",
+   "channels": [
+    {
+     "id": "UCEzDdNqNkT-7rSfSGSr1hWg",
+     "name": "Burna Boy",
+     "handle": "@BurnaBoy"
+    },
+    {
+     "id": "UCE0-Bxu88d4bsGCv34zvtbA",
+     "name": "WizkidVEVO",
+     "handle": "@WizkidVEVO"
+    },
+    {
+     "id": "UCkBV3nBa0iRdxEGc4DUS3xA",
+     "name": "Davido",
+     "handle": "@DavidoOfficial"
+    },
+    {
+     "id": "UCWfi5ELXGAe-DCA6cOP3aNw",
+     "name": "Tems",
+     "handle": "@temsbaby"
+    },
+    {
+     "id": "UCHGF6zfD2gwLuke95X3CKFQ",
+     "name": "Rema",
+     "handle": "@heisrema"
+    }
+   ]
+  },
+  {
+   "id": "restaurants",
+   "title": "Restaurants & Going Out",
+   "description": "Restaurant reviews: Gauteng first, then the world",
+   "channels": [
+    {
+     "id": "UCYl-kBAT3J27GHQdA10eSiA",
+     "name": "Eat Out South Africa",
+     "handle": "@EatoutCoZaSA"
+    },
+    {
+     "id": "UCRzPUBhXUZHclB7B5bURFXw",
+     "name": "Eater",
+     "handle": "@eater"
+    },
+    {
+     "id": "UC4SRZFRfgRbMBkiQ8sI-gAA",
+     "name": "MICHELIN Guide",
+     "handle": "@TheMICHELINGuide"
+    }
+   ],
+   "finder": {
+    "queries": [
+     "Sandton restaurant review",
+     "Rosebank restaurant review",
+     "Melrose Arch restaurant review",
+     "Maboneng restaurant review",
+     "Braamfontein restaurant review",
+     "Fourways restaurant review",
+     "Soweto restaurant review",
+     "Menlyn Pretoria restaurant review",
+     "Midrand restaurant review",
+     "Johannesburg restaurant review",
+     "Pretoria restaurant review",
+     "Parkhurst restaurant review",
+     "Bryanston restaurant review",
+     "Centurion restaurant review",
+     "best restaurants in Johannesburg",
+     "best restaurants in Pretoria",
+     "best restaurants in Sandton",
+     "Joburg date night spots",
+     "Gauteng brunch spots"
+    ],
+    "words": [
+     "restaurant",
+     "food",
+     "review",
+     "dinner",
+     "brunch",
+     "lunch",
+     "eat",
+     "cafe",
+     "café",
+     "date night",
+     "tasting",
+     "menu",
+     "bistro",
+     "grill",
+     "spot"
+    ]
+   }
+  },
+  {
+   "id": "gaming",
+   "title": "Gaming",
+   "description": "The Sims, NBA 2K, WWE and FC",
+   "channels": [
+    {
+     "id": "UCFXKLSrT-4-Mf5TRqv40rgw",
+     "name": "The Sims",
+     "handle": "@TheSims"
+    },
+    {
+     "id": "UCYAJjqIukwm4r3GHEpJDhVw",
+     "name": "NBA 2K",
+     "handle": "@NBA2K"
+    },
+    {
+     "id": "UCJ5v_MCY6GNUBTO8-D3XoAg",
+     "name": "WWE",
+     "handle": "@WWE"
+    },
+    {
+     "id": "UCoyaxd5LQSuP4ChkxK0pnZQ",
+     "name": "EA SPORTS FC",
+     "handle": "@easportsfc"
+    }
+   ]
+  },
+  {
+   "id": "cars",
+   "title": "Cars",
+   "description": "Beautiful cars from the famous brands, short and visual",
+   "channels": [
+    {
+     "id": "UC9DXZC8BCDOW6pYAQKgozqw",
+     "name": "Lamborghini",
+     "handle": "@Lamborghini"
+    },
+    {
+     "id": "UCd8iY-kEHtaB8qt8MH--zGw",
+     "name": "Ferrari",
+     "handle": "@Ferrari"
+    },
+    {
+     "id": "UC_BaxRhNREI_V0DVXjXDALA",
+     "name": "Porsche",
+     "handle": "@Porsche"
+    },
+    {
+     "id": "UClj0L8WZrVydk5xKOscI6-A",
+     "name": "Mercedes-Benz",
+     "handle": "@MercedesBenz"
+    },
+    {
+     "id": "UCYwrS5QvBY_JbSdbINLey6Q",
+     "name": "BMW",
+     "handle": "@BMW"
+    }
+   ]
+  },
+  {
+   "id": "reality-tv",
+   "title": "Reality TV",
+   "description": "Housewives, Kardashians and the drama",
+   "channels": [
+    {
+     "id": "UCjSKDpYQkGS005Vf13NAe8A",
+     "name": "Bravo",
+     "handle": "@bravo"
+    },
+    {
+     "id": "UCj7V_ikJOXO9RC8at6kYfHQ",
+     "name": "E! Entertainment",
+     "handle": "@eentertainment"
+    }
+   ]
+  },
+  {
+   "id": "womens-talk",
+   "title": "Women's Talk",
+   "description": "Conversations on life, love and the news",
+   "channels": [
+    {
+     "id": "UCeH6qE4V7n5tVwP7NkdrtJg",
+     "name": "The View",
+     "handle": "@TheView"
+    },
+    {
+     "id": "UCKBnlTTgEnhIXv_c4LvvyMQ",
+     "name": "OWN",
+     "handle": "@OWN"
+    }
+   ]
+  },
+  {
+   "id": "money-wealth",
+   "title": "Money & Wealth",
+   "description": "Building wealth, saving and investing, explained simply",
+   "channels": [
+    {
+     "id": "UCV6KDgJskWaEckne5aPA0aQ",
+     "name": "Graham Stephan",
+     "handle": "@GrahamStephan"
+    },
+    {
+     "id": "UCSPYNpQ2fHv9HJ-q6MIMaPw",
+     "name": "The Financial Diet",
+     "handle": "@thefinancialdiet"
+    },
+    {
+     "id": "UCT3EznhW_CNFcfOlyDNTLLw",
+     "name": "Minority Mindset",
+     "handle": "@MinorityMindset"
+    }
+   ],
+   "share": 0.1
+  },
+  {
+   "id": "student-life",
+   "title": "Student Life",
+   "description": "Study tips, focus and getting things done",
+   "channels": [
+    {
+     "id": "UCoOae5nYA7VqaXzerajD0lg",
+     "name": "Ali Abdaal",
+     "handle": "@aliabdaal"
+    },
+    {
+     "id": "UCG-KntY7aVnIGXYEBQvmBAQ",
+     "name": "Thomas Frank",
+     "handle": "@Thomasfrank"
+    }
+   ],
+   "share": 0.1
+  },
+  {
+   "id": "health-body",
+   "title": "Health & the Human Body",
+   "description": "Anatomy, patient education and nursing",
+   "channels": [
+    {
+     "id": "UC85VW73bQLEjs_taFKP7TwQ",
+     "name": "Nucleus Medical Media",
+     "handle": "@NucleusMedicalMedia"
+    },
+    {
+     "id": "UCPyMN8DzkFl2__xnTEiGZ1w",
+     "name": "RegisteredNurseRN",
+     "handle": "@RegisteredNurseRN"
+    }
+   ]
+  },
+  {
+   "id": "everyday-tech",
+   "title": "Everyday Tech",
+   "description": "Short explainers for everyday technology",
+   "channels": [
+    {
+     "id": "UC0vBXGSyV14uvJ4hECDOl0Q",
+     "name": "Techquickie",
+     "handle": "@Techquickie"
+    },
+    {
+     "id": "UCnxrdFPXJMeHru_b4Q_vTPQ",
+     "name": "Simply Explained",
+     "handle": "@SimplyExplained"
+    }
+   ],
+   "share": 0.15,
+   "maxSeconds": 600
+  }
+ ],
+ "discover": [
+  {
+   "id": "oprah",
+   "title": "Oprah",
+   "description": "SuperSoul conversations, Book Club and OWN",
+   "channels": [
+    {
+     "id": "UCKBnlTTgEnhIXv_c4LvvyMQ",
+     "name": "OWN",
+     "handle": "@OWN"
+    },
+    {
+     "id": "UChFnGuCZ_Fb4DhbxRm9N9UQ",
+     "name": "Oprah",
+     "handle": "@Oprah"
+    }
+   ]
+  },
+  {
+   "id": "mel-robbins",
+   "title": "Mel Robbins",
+   "description": "Confidence and simple habits",
+   "channels": [
+    {
+     "id": "UCk2U-Oqn7RXf-ydPqfSxG5g",
+     "name": "Mel Robbins",
+     "handle": "@melrobbins"
+    }
+   ]
+  },
+  {
+   "id": "jay-shetty",
+   "title": "Jay Shetty",
+   "description": "Purpose, love and wellbeing",
+   "channels": [
+    {
+     "id": "UCbV60AGIHKz2xIGvbk0LLvg",
+     "name": "Jay Shetty",
+     "handle": "@JayShetty"
+    }
+   ]
+  },
+  {
+   "id": "brene-brown",
+   "title": "Brené Brown",
+   "description": "Courage and connection",
+   "channels": [
+    {
+     "id": "UCziI88vqEy43h-I06xvpzSg",
+     "name": "Brené Brown",
+     "handle": "@BreneBrown"
+    }
+   ]
+  },
+  {
+   "id": "td-jakes",
+   "title": "T.D. Jakes",
+   "description": "Faith and encouragement",
+   "channels": []
+  },
+  {
+   "id": "archdigest",
+   "title": "Architectural Digest",
+   "description": "Open Door home tours",
+   "channels": [
+    {
+     "id": "UC0k238zFx-Z8xFH0sxCrPJg",
+     "name": "Architectural Digest",
+     "handle": "@Archdigest"
+    }
+   ]
+  },
+  {
+   "id": "vogue",
+   "title": "Vogue",
+   "description": "73 Questions and Beauty Secrets",
+   "channels": [
+    {
+     "id": "UCRXiA3h1no_PFkb1JCP0yMA",
+     "name": "Vogue",
+     "handle": "@Vogue"
+    }
+   ]
+  },
+  {
+   "id": "yoga-adriene",
+   "title": "Yoga With Adriene",
+   "description": "Gentle yoga for every day",
+   "channels": [
+    {
+     "id": "UCFKE7WVJfvaHW5q283SxchA",
+     "name": "Yoga With Adriene",
+     "handle": "@yogawithadriene"
+    }
+   ]
+  },
+  {
+   "id": "tasty",
+   "title": "Tasty",
+   "description": "Easy, delicious recipes",
+   "channels": [
+    {
+     "id": "UCJFp8uSYCjXOMnkUyb3CQ3Q",
+     "name": "Tasty",
+     "handle": "@BuzzFeedTasty"
+    }
+   ]
+  },
+  {
+   "id": "bon-appetit",
+   "title": "Bon Appétit",
+   "description": "Kitchen classics",
+   "channels": [
+    {
+     "id": "UCbpMy0Fg74eXXkvxJrtEn3w",
+     "name": "Bon Appétit",
+     "handle": "@bonappetit"
+    }
+   ]
+  },
+  {
+   "id": "tyler-perry",
+   "title": "Tyler Perry",
+   "description": "Stories, drama and laughs",
+   "channels": [
+    {
+     "id": "UC0XM5w33LvTeGttUEgZmXzQ",
+     "name": "Tyler Perry",
+     "handle": "@TylerPerry"
+    }
+   ]
+  },
+  {
+   "id": "steve-harvey",
+   "title": "Steve Harvey",
+   "description": "Big laughs and life advice",
+   "channels": [
+    {
+     "id": "UCNnnebGhmIJ8MQ4X1HwphRw",
+     "name": "The Official Steve Harvey",
+     "handle": "@SteveHarvey"
+    }
+   ]
+  }
+ ],
+ "music_genres": [
+  {
+   "id": "congolese",
+   "title": "Congolese Music",
+   "description": "Congolese rumba, soukous and ndombolo",
+   "channels": [],
+   "energy": 3
+  },
+  {
+   "id": "throwback-pop",
+   "title": "2010s Pop",
+   "description": "Pop throwbacks from the 2010s",
+   "channels": [],
+   "energy": 2
+  },
+  {
+   "id": "gospel",
+   "title": "Gospel",
+   "description": "Official Gospel channels",
+   "channels": [
+    {
+     "id": "UCTbSDtpElugjahw088Nnubg",
+     "name": "Kirk Franklin",
+     "handle": "@realkirkfranklin"
+    }
+   ],
+   "energy": 1
+  },
+  {
+   "id": "worship",
+   "title": "Worship",
+   "description": "Official Worship channels",
+   "channels": [
+    {
+     "id": "UCSf-NCzjwcnXErUBW_qeFvA",
+     "name": "Elevation Worship",
+     "handle": "@elevationworship"
+    }
+   ],
+   "energy": 1
+  },
+  {
+   "id": "amapiano",
+   "title": "Amapiano",
+   "description": "Official Amapiano channels",
+   "channels": [
+    {
+     "id": "UCazIPE4aYxzcAjaBoSspLHw",
+     "name": "Major League DJz",
+     "handle": "@MajorLeaguedjz"
+    },
+    {
+     "id": "UCxoVP9cGJHBZaLMexO0fCkw",
+     "name": "Kabza De Small",
+     "handle": "@kabzadesmallofficial001",
+     "family": "piano-hub"
+    }
+   ],
+   "energy": 3
+  },
+  {
+   "id": "afro-pop",
+   "title": "Afro-pop",
+   "description": "Official Afro-pop channels",
+   "channels": [
+    {
+     "id": "UCqyuB-Y1zGRwO8wRNYGW92A",
+     "name": "Mafikizolo",
+     "handle": "@Mafikizolo"
+    },
+    {
+     "id": "UCkKUlywk6uOAwGHkk2DHfXg",
+     "name": "Mlindo The Vocalist",
+     "handle": "@MlindoTheVocalistOFFICIAL"
+    },
+    {
+     "id": "UC8HOgNWipVorrlBH8oN2R-A",
+     "name": "Tyla",
+     "handle": "@Tylaofficial"
+    }
+   ],
+   "energy": 2
+  },
+  {
+   "id": "afrobeats",
+   "title": "Afrobeats",
+   "description": "Official Afrobeats channels",
+   "channels": [
+    {
+     "id": "UCEzDdNqNkT-7rSfSGSr1hWg",
+     "name": "Burna Boy",
+     "handle": "@BurnaBoy"
+    },
+    {
+     "id": "UCWfi5ELXGAe-DCA6cOP3aNw",
+     "name": "Tems",
+     "handle": "@temsbaby"
+    }
+   ],
+   "energy": 3
+  },
+  {
+   "id": "rnb",
+   "title": "R&B",
+   "description": "Official R&B channels",
+   "channels": [
+    {
+     "id": "UCK5X3f0fxO4YnVKVZP8p6hg",
+     "name": "Alicia Keys",
+     "handle": "@AliciaKeys"
+    }
+   ],
+   "energy": 2
+  },
+  {
+   "id": "soul",
+   "title": "Soul",
+   "description": "Official Soul channels",
+   "channels": [
+    {
+     "id": "UCGDOBEUVPWkzmHo4dDa96zQ",
+     "name": "Aretha Franklin",
+     "handle": "@Aretha"
+    }
+   ],
+   "energy": 1
+  },
+  {
+   "id": "hip-hop",
+   "title": "Hip-Hop",
+   "description": "Official Hip-Hop channels",
+   "channels": [
+    {
+     "id": "UC3lBXcrKFnFAFkfVk5WuKcQ",
+     "name": "Kendrick Lamar",
+     "handle": "@kendricklamar"
+    },
+    {
+     "id": "UCnc6db-y3IU7CkT_yeVXdVg",
+     "name": "J. Cole",
+     "handle": "@jcole"
+    },
+    {
+     "id": "UCtxdfwb9wfkoGocVUAJ-Bmg",
+     "name": "Travis Scott",
+     "handle": "@TravisScottXX",
+     "energy": 4
+    },
+    {
+     "id": "UCSDvKdIQOwTfcyOimSi9oYA",
+     "name": "Future",
+     "handle": "@officialfuturevideos",
+     "energy": 4
+    }
+   ],
+   "energy": 3
+  },
+  {
+   "id": "jazz",
+   "title": "Jazz",
+   "description": "Official Jazz channels",
+   "channels": [
+    {
+     "id": "UC1ZS17c0DlqUjsXZK3K_bgA",
+     "name": "Miles Davis",
+     "handle": "@MilesDavis"
+    }
+   ],
+   "energy": 1
+  },
+  {
+   "id": "pop",
+   "title": "Pop",
+   "description": "Official Pop channels",
+   "channels": [
+    {
+     "id": "UCqECaJ8Gagnn7YCbPEzWH6g",
+     "name": "Taylor Swift",
+     "handle": "@TaylorSwift"
+    }
+   ],
+   "energy": 3
+  },
+  {
+   "id": "maskandi",
+   "title": "Maskandi",
+   "description": "Official Maskandi channels",
+   "channels": [
+    {
+     "id": "UCuwqbnQ9JI8_wbq2-RgCoog",
+     "name": "Khuzani Mpungose",
+     "handle": "@khuzanitv6988"
+    }
+   ],
+   "energy": 3
+  },
+  {
+   "id": "kwaito",
+   "title": "Kwaito",
+   "description": "Official Kwaito channels",
+   "channels": [
+    {
+     "id": "UC1arsm7ftjDSA-9gPs-l1cw",
+     "name": "Trompies",
+     "handle": "@Trompies4Life"
+    },
+    {
+     "id": "UCM3LDdTcNzdEmOdwVYPn-kg",
+     "name": "channeltkzee",
+     "handle": "@channeltkzee"
+    }
+   ],
+   "energy": 3
+  },
+  {
+   "id": "house",
+   "title": "House",
+   "description": "Official House channels",
+   "channels": [
+    {
+     "id": "UC0cUnMCsopLMon3_lXYTx_g",
+     "name": "Black Coffee",
+     "handle": "@realblackcoffee"
+    },
+    {
+     "id": "UCULxkv6fGnLNhIOwNk1XY-Q",
+     "name": "Oskidoibelieve",
+     "handle": "@Oskidoibelieve"
+    }
+   ],
+   "energy": 3
+  },
+  {
+   "id": "classical",
+   "title": "Classical",
+   "description": "Official Classical channels",
+   "channels": [
+    {
+     "id": "UCHWa5v6bbSxpns7mUfC3e5g",
+     "name": "Yo-Yo Ma",
+     "handle": "@yoyoma"
+    }
+   ],
+   "energy": 1
+  },
+  {
+   "id": "country",
+   "title": "Country",
+   "description": "Official Country channels",
+   "channels": [
+    {
+     "id": "UCuGuRQHrvoNsD-AolV0X39g",
+     "name": "Dolly Parton",
+     "handle": "@DollyParton"
+    },
+    {
+     "id": "UCzIyoPv6j1MAZpDHKLGP_eA",
+     "name": "Morgan Wallen",
+     "handle": "@morganwallen"
+    },
+    {
+     "id": "UCsdXkstc8jFC3zpMYdEz_zA",
+     "name": "Chris Stapleton",
+     "handle": "@chrisstapleton"
+    }
+   ],
+   "energy": 2
+  },
+  {
+   "id": "rock",
+   "title": "Rock",
+   "description": "Official Rock channels",
+   "channels": [
+    {
+     "id": "UCiMhD4jzUqG-IgPzUmmytRQ",
+     "name": "Queen Official",
+     "handle": "@Queen"
+    },
+    {
+     "id": "UCZU9T1ceaOgwfLRq7OKFU4Q",
+     "name": "Linkin Park",
+     "handle": "@LinkinPark"
+    },
+    {
+     "id": "UCi2KNss4Yx73NG0JARSFe0A",
+     "name": "Foo Fighters",
+     "handle": "@foofighters"
+    }
+   ],
+   "energy": 3
+  },
+  {
+   "id": "reggae",
+   "title": "Reggae",
+   "description": "Official Reggae channels",
+   "channels": [
+    {
+     "id": "UCAlTDckOOQ2jREOvuCShGbw",
+     "name": "Bob Marley",
+     "handle": "@BobMarley"
+    }
+   ],
+   "energy": 2
+  },
+  {
+   "id": "old-school-hip-hop",
+   "title": "Old School Hip-Hop",
+   "description": "The golden era: 2Pac, Biggie, Nas, Dre",
+   "channels": [
+    {
+     "id": "UCMIdeeBjp_60Jv7ROpRxK6Q",
+     "name": "2Pac",
+     "handle": "@2PacOfficialYT"
+    },
+    {
+     "id": "UCIZGqIYkST36dLp0uf9o9nw",
+     "name": "The Notorious B.I.G.",
+     "handle": "@NotoriousBIG"
+    },
+    {
+     "id": "UChE4aVxHHk5Mx9fZ2DaPJGw",
+     "name": "Nas",
+     "handle": "@nas1205"
+    },
+    {
+     "id": "UC-OO324clObi3H-U0bP77dw",
+     "name": "SnoopDoggTV",
+     "handle": "@snoopdogg"
+    },
+    {
+     "id": "UCmHhviensDlGQeU8Yo80zdg",
+     "name": "Dr. Dre",
+     "handle": "@drdreyt"
+    }
+   ],
+   "energy": 3
+  },
+  {
+   "id": "private-school-piano",
+   "title": "Private School Piano",
+   "description": "Soulful, jazzy amapiano",
+   "channels": [
+    {
+     "id": "UC61G9NG-rDJcJ5N1yYLPM2Q",
+     "name": "Kelvin Momo",
+     "handle": "@KelvinMomoProd",
+     "family": "piano-hub"
+    }
+   ],
+   "energy": 1
+  },
+  {
+   "id": "sa-gospel",
+   "title": "South African Gospel",
+   "description": "Choirs and praise from home",
+   "channels": [
+    {
+     "id": "UCp0dT8yDEAVe2LVjP9QFwjw",
+     "name": "Spirit Of Praise",
+     "handle": "@spiritofpraise",
+     "energy": 3
+    },
+    {
+     "id": "UCjccc1bsavaX6E1Xl9Qr9aQ",
+     "name": "Dube Connection Enterprise",
+     "handle": "@dubeconnectionenterprise"
+    },
+    {
+     "id": "UCHyx0-Qm6VK8WVU8x47Tk8w",
+     "name": "Dr Tumi",
+     "handle": "@DrTumi"
+    }
+   ],
+   "energy": 1
+  }
+ ],
+ "deep_tech": [
+  {
+   "id": "deep-tech",
+   "title": "Deep tech",
+   "description": "",
+   "channels": [
+    {
+     "id": "UCBJycsmduvYEL83R_U4JriQ",
+     "name": "Marques Brownlee",
+     "handle": "@MKBHD"
+    },
+    {
+     "id": "UCXuqSBlHAE6Xw-yeJA0Tunw",
+     "name": "Linus Tech Tips",
+     "handle": "@LinusTechTips"
+    },
+    {
+     "id": "UCMiJRAwDNSNzuYeN2uWa0pA",
+     "name": "Mrwhosetheboss",
+     "handle": "@Mrwhosetheboss"
+    },
+    {
+     "id": "UCsBjURrPoezykLs9EqgamOA",
+     "name": "Fireship",
+     "handle": "@Fireship"
+    }
+   ]
+  }
+ ]
+}

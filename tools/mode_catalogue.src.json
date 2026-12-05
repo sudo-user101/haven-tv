@@ -1,0 +1,1077 @@
+{
+ "interests": [
+  {
+   "id": "faith",
+   "title": "Faith",
+   "description": "Worship, sermons and encouragement",
+   "channels": [
+    [
+     "@ElevationWorship",
+     "Elevation Worship"
+    ],
+    [
+     "@MaverickCityMusic",
+     "Maverick City"
+    ],
+    [
+     "@HillsongWorship",
+     "Hillsong Worship"
+    ],
+    [
+     "@JoelOsteen",
+     "Joel Osteen"
+    ],
+    [
+     "@BishopJakes",
+     "Jakes"
+    ],
+    [
+     "@TDJakes",
+     "Jakes"
+    ]
+   ]
+  },
+  {
+   "id": "personal-growth",
+   "title": "Personal Growth",
+   "description": "Mindset, purpose and big ideas",
+   "channels": [
+    [
+     "@TED",
+     "TED"
+    ],
+    [
+     "@melrobbins",
+     "Mel Robbins"
+    ],
+    [
+     "@JayShetty",
+     "Jay Shetty"
+    ]
+   ],
+   "share": 0.12
+  },
+  {
+   "id": "fashion-beauty",
+   "title": "Fashion & Beauty",
+   "description": "Style, runway and beauty",
+   "channels": [
+    [
+     "@Vogue",
+     "Vogue"
+    ],
+    [
+     "@harpersbazaar",
+     "BAZAAR"
+    ],
+    [
+     "@Allure",
+     "Allure"
+    ]
+   ]
+  },
+  {
+   "id": "home-design",
+   "title": "Home & Design",
+   "description": "Beautiful homes and makeovers",
+   "channels": [
+    [
+     "@Archdigest",
+     "Architectural Digest"
+    ],
+    [
+     "@hgtv",
+     "HGTV"
+    ]
+   ]
+  },
+  {
+   "id": "cooking",
+   "title": "Cooking & Food",
+   "description": "Recipes and kitchens",
+   "channels": [
+    [
+     "@BuzzFeedTasty",
+     "Tasty"
+    ],
+    [
+     "@bonappetit",
+     "Bon Appétit"
+    ],
+    [
+     "@gordonramsay",
+     "Gordon Ramsay"
+    ]
+   ]
+  },
+  {
+   "id": "wellness",
+   "title": "Wellness",
+   "description": "Gentle movement and calm",
+   "channels": [
+    [
+     "@yogawithadriene",
+     "Yoga With Adriene"
+    ],
+    [
+     "@Headspace",
+     "Headspace"
+    ]
+   ]
+  },
+  {
+   "id": "relationships",
+   "title": "Relationships",
+   "description": "Love, family and connection",
+   "channels": [
+    [
+     "@JayShetty",
+     "Jay Shetty"
+    ],
+    [
+     "@SteveHarvey",
+     "Steve Harvey"
+    ],
+    [
+     "@iamsteveharveytv",
+     "Steve Harvey"
+    ]
+   ]
+  },
+  {
+   "id": "books",
+   "title": "Books",
+   "description": "Authors and great reads",
+   "channels": [
+    [
+     "@OWN",
+     "OWN"
+    ]
+   ]
+  },
+  {
+   "id": "music",
+   "title": "Music",
+   "description": "Performances and new music",
+   "channels": [
+    [
+     "@Billboard",
+     "Billboard"
+    ],
+    [
+     "@NPRMusic",
+     "NPR Music"
+    ]
+   ]
+  },
+  {
+   "id": "comedy",
+   "title": "Comedy",
+   "description": "Sketches and stand-up",
+   "channels": [
+    [
+     "@SaturdayNightLive",
+     "Saturday Night Live"
+    ],
+    [
+     "@trevornoah",
+     "Trevor Noah"
+    ],
+    [
+     "@FallonTonight",
+     "Tonight Show"
+    ]
+   ]
+  },
+  {
+   "id": "real-stories",
+   "title": "Real Stories",
+   "description": "Interviews and true stories",
+   "channels": [
+    [
+     "@60minutes",
+     "60 Minutes"
+    ],
+    [
+     "@OWN",
+     "OWN"
+    ]
+   ]
+  },
+  {
+   "id": "travel",
+   "title": "Travel",
+   "description": "Places worth seeing",
+   "channels": [
+    [
+     "@NatGeo",
+     "National Geographic"
+    ],
+    [
+     "@lonelyplanet",
+     "Lonely Planet"
+    ]
+   ]
+  },
+  {
+   "id": "documentaries",
+   "title": "Documentaries",
+   "description": "Nature and history",
+   "channels": [
+    [
+     "@NatGeo",
+     "National Geographic"
+    ],
+    [
+     "@BBCEarth",
+     "BBC Earth"
+    ]
+   ]
+  },
+  {
+   "id": "kids-family",
+   "title": "Kids & Family",
+   "description": "For the whole family",
+   "channels": [
+    [
+     "@SesameStreet",
+     "Sesame Street"
+    ],
+    [
+     "@Pixar",
+     "Pixar"
+    ]
+   ]
+  },
+  {
+   "id": "news",
+   "title": "News",
+   "description": "Trusted news",
+   "channels": [
+    [
+     "@SABCDigitalNews",
+     "SABC"
+    ],
+    [
+     "@eNCA",
+     "eNCA"
+    ],
+    [
+     "@eNCAnews",
+     "eNCA"
+    ],
+    [
+     "@BBCNews",
+     "BBC News"
+    ]
+   ]
+  },
+  {
+   "id": "sports",
+   "title": "Sports",
+   "description": "Highlights and moments",
+   "channels": [
+    [
+     "@SuperSportTV",
+     "SuperSport"
+    ],
+    [
+     "@ESPN",
+     "ESPN"
+    ]
+   ]
+  },
+  {
+   "id": "sa-tv",
+   "title": "South African TV",
+   "description": "Shows from home",
+   "channels": [
+    [
+     "@MzansiMagic",
+     "MzansiMagicOfficial"
+    ],
+    [
+     "@ShowmaxOnline",
+     "Showmax"
+    ],
+    [
+     "@SABC3",
+     "SABC3"
+    ]
+   ]
+  },
+  {
+   "id": "congo-news",
+   "title": "Congolese News",
+   "description": "What's happening in the DR Congo",
+   "channels": [
+    [
+     "@rtnc",
+     "RTNC"
+    ],
+    [
+     "@TOPCONGOFM",
+     "TOP CONGO FM"
+    ],
+    [
+     "@ACTUALITECD",
+     "ACTUALITE.CD"
+    ]
+   ]
+  },
+  {
+   "id": "french-music",
+   "title": "French Music",
+   "description": "French pop, R&B and Afro-French",
+   "channels": [
+    [
+     "@AyaNakamura",
+     "Aya Nakamura"
+    ],
+    [
+     "@DADJU",
+     "DADJU"
+    ],
+    [
+     "@Tayc",
+     "Tayc"
+    ]
+   ]
+  },
+  {
+   "id": "nigerian-music",
+   "title": "Nigerian Music",
+   "description": "Afrobeats from Lagos to the world",
+   "channels": [
+    [
+     "@BurnaBoy",
+     "Burna Boy"
+    ],
+    [
+     "@WizkidVEVO",
+     "WizkidVEVO"
+    ],
+    [
+     "@DavidoOfficial",
+     "Davido"
+    ],
+    [
+     "@temsbaby",
+     "Tems"
+    ],
+    [
+     "@heisrema",
+     "Rema"
+    ]
+   ]
+  },
+  {
+   "id": "restaurants",
+   "title": "Restaurants & Going Out",
+   "description": "Restaurant reviews: Gauteng first, then the world",
+   "channels": [
+    [
+     "@EatoutCoZaSA",
+     "Eat Out"
+    ],
+    [
+     "@eater",
+     "Eater"
+    ],
+    [
+     "@TheMICHELINGuide",
+     "MICHELIN Guide"
+    ]
+   ],
+   "finder": {
+    "queries": [
+     "Sandton restaurant review",
+     "Rosebank restaurant review",
+     "Melrose Arch restaurant review",
+     "Maboneng restaurant review",
+     "Braamfontein restaurant review",
+     "Fourways restaurant review",
+     "Soweto restaurant review",
+     "Menlyn Pretoria restaurant review",
+     "Midrand restaurant review",
+     "Johannesburg restaurant review",
+     "Pretoria restaurant review",
+     "Parkhurst restaurant review",
+     "Bryanston restaurant review",
+     "Centurion restaurant review",
+     "best restaurants in Johannesburg",
+     "best restaurants in Pretoria",
+     "best restaurants in Sandton",
+     "Joburg date night spots",
+     "Gauteng brunch spots"
+    ],
+    "words": [
+     "restaurant",
+     "food",
+     "review",
+     "dinner",
+     "brunch",
+     "lunch",
+     "eat",
+     "cafe",
+     "café",
+     "date night",
+     "tasting",
+     "menu",
+     "bistro",
+     "grill",
+     "spot"
+    ]
+   }
+  },
+  {
+   "id": "gaming",
+   "title": "Gaming",
+   "description": "The Sims, NBA 2K, WWE and FC",
+   "channels": [
+    [
+     "@TheSims",
+     "The Sims"
+    ],
+    [
+     "@NBA2K",
+     "NBA 2K"
+    ],
+    [
+     "@WWEGames",
+     "WWE Games"
+    ],
+    [
+     "@WWE",
+     "WWE"
+    ],
+    [
+     "@easportsfc",
+     "EA SPORTS FC"
+    ]
+   ]
+  },
+  {
+   "id": "cars",
+   "title": "Cars",
+   "description": "Beautiful cars from the famous brands, short and visual",
+   "channels": [
+    [
+     "@Lamborghini",
+     "Lamborghini"
+    ],
+    [
+     "@Ferrari",
+     "Ferrari"
+    ],
+    [
+     "@Porsche",
+     "Porsche"
+    ],
+    [
+     "@MercedesBenz",
+     "Mercedes-Benz"
+    ],
+    [
+     "@BMW",
+     "BMW"
+    ]
+   ]
+  },
+  {
+   "id": "reality-tv",
+   "title": "Reality TV",
+   "description": "Housewives, Kardashians and the drama",
+   "channels": [
+    [
+     "@bravo",
+     "Bravo"
+    ],
+    [
+     "@eentertainment",
+     "E! Entertainment"
+    ]
+   ]
+  },
+  {
+   "id": "womens-talk",
+   "title": "Women's Talk",
+   "description": "Conversations on life, love and the news",
+   "channels": [
+    [
+     "@TheView",
+     "The View"
+    ],
+    [
+     "@OWN",
+     "OWN"
+    ]
+   ]
+  },
+  {
+   "id": "money-wealth",
+   "title": "Money & Wealth",
+   "description": "Building wealth, saving and investing, explained simply",
+   "channels": [
+    [
+     "@GrahamStephan",
+     "Graham Stephan"
+    ],
+    [
+     "@thefinancialdiet",
+     "The Financial Diet"
+    ],
+    [
+     "@MinorityMindset",
+     "Minority Mindset"
+    ]
+   ],
+   "share": 0.1
+  },
+  {
+   "id": "student-life",
+   "title": "Student Life",
+   "description": "Study tips, focus and getting things done",
+   "channels": [
+    [
+     "@aliabdaal",
+     "Ali Abdaal"
+    ],
+    [
+     "@Thomasfrank",
+     "Thomas Frank"
+    ]
+   ],
+   "share": 0.1
+  },
+  {
+   "id": "health-body",
+   "title": "Health & the Human Body",
+   "description": "Anatomy, patient education and nursing",
+   "channels": [
+    [
+     "@NucleusMedicalMedia",
+     "Nucleus Medical Media"
+    ],
+    [
+     "@RegisteredNurseRN",
+     "RegisteredNurseRN"
+    ]
+   ]
+  },
+  {
+   "id": "everyday-tech",
+   "title": "Everyday Tech",
+   "description": "Short explainers for everyday technology",
+   "channels": [
+    [
+     "@Techquickie",
+     "Techquickie"
+    ],
+    [
+     "@SimplyExplained",
+     "Simply Explained"
+    ]
+   ],
+   "share": 0.15,
+   "maxSeconds": 600
+  }
+ ],
+ "discover": [
+  {
+   "id": "oprah",
+   "title": "Oprah",
+   "description": "SuperSoul conversations, Book Club and OWN",
+   "channels": [
+    [
+     "@OWN",
+     "OWN"
+    ],
+    [
+     "@Oprah",
+     "Oprah"
+    ]
+   ]
+  },
+  {
+   "id": "mel-robbins",
+   "title": "Mel Robbins",
+   "description": "Confidence and simple habits",
+   "channels": [
+    [
+     "@melrobbins",
+     "Mel Robbins"
+    ]
+   ]
+  },
+  {
+   "id": "jay-shetty",
+   "title": "Jay Shetty",
+   "description": "Purpose, love and wellbeing",
+   "channels": [
+    [
+     "@JayShetty",
+     "Jay Shetty"
+    ]
+   ]
+  },
+  {
+   "id": "brene-brown",
+   "title": "Brené Brown",
+   "description": "Courage and connection",
+   "channels": [
+    [
+     "@BreneBrown",
+     "Brené Brown"
+    ]
+   ]
+  },
+  {
+   "id": "td-jakes",
+   "title": "T.D. Jakes",
+   "description": "Faith and encouragement",
+   "channels": [
+    [
+     "@BishopJakes",
+     "Jakes"
+    ],
+    [
+     "@TDJakes",
+     "Jakes"
+    ]
+   ]
+  },
+  {
+   "id": "archdigest",
+   "title": "Architectural Digest",
+   "description": "Open Door home tours",
+   "channels": [
+    [
+     "@Archdigest",
+     "Architectural Digest"
+    ]
+   ]
+  },
+  {
+   "id": "vogue",
+   "title": "Vogue",
+   "description": "73 Questions and Beauty Secrets",
+   "channels": [
+    [
+     "@Vogue",
+     "Vogue"
+    ]
+   ]
+  },
+  {
+   "id": "yoga-adriene",
+   "title": "Yoga With Adriene",
+   "description": "Gentle yoga for every day",
+   "channels": [
+    [
+     "@yogawithadriene",
+     "Yoga With Adriene"
+    ]
+   ]
+  },
+  {
+   "id": "tasty",
+   "title": "Tasty",
+   "description": "Easy, delicious recipes",
+   "channels": [
+    [
+     "@BuzzFeedTasty",
+     "Tasty"
+    ]
+   ]
+  },
+  {
+   "id": "bon-appetit",
+   "title": "Bon Appétit",
+   "description": "Kitchen classics",
+   "channels": [
+    [
+     "@bonappetit",
+     "Bon Appétit"
+    ]
+   ]
+  },
+  {
+   "id": "tyler-perry",
+   "title": "Tyler Perry",
+   "description": "Stories, drama and laughs",
+   "channels": [
+    [
+     "@TylerPerry",
+     "Tyler Perry"
+    ]
+   ]
+  },
+  {
+   "id": "steve-harvey",
+   "title": "Steve Harvey",
+   "description": "Big laughs and life advice",
+   "channels": [
+    [
+     "@SteveHarvey",
+     "Steve Harvey"
+    ],
+    [
+     "@iamsteveharveytv",
+     "Steve Harvey"
+    ]
+   ]
+  }
+ ],
+ "music_genres": [
+  {
+   "id": "gospel",
+   "energy": 1,
+   "title": "Gospel",
+   "description": "Official Gospel channels",
+   "channels": [
+    [
+     "@realkirkfranklin",
+     "Kirk Franklin"
+    ]
+   ]
+  },
+  {
+   "id": "worship",
+   "energy": 1,
+   "title": "Worship",
+   "description": "Official Worship channels",
+   "channels": [
+    [
+     "@elevationworship",
+     "Elevation Worship"
+    ]
+   ]
+  },
+  {
+   "id": "amapiano",
+   "energy": 3,
+   "channelTags": {"@kabzadesmallofficial001": {"family": "piano-hub"}},
+   "title": "Amapiano",
+   "description": "Official Amapiano channels",
+   "channels": [
+    [
+     "@MajorLeaguedjz",
+     "Major League DJz"
+    ],
+    [
+     "@kabzadesmallofficial001",
+     "Kabza De Small"
+    ]
+   ]
+  },
+  {
+   "id": "afro-pop",
+   "energy": 2,
+   "title": "Afro-pop",
+   "description": "Official Afro-pop channels",
+   "channels": [
+    [
+     "@Mafikizolo",
+     "Mafikizolo"
+    ],
+    [
+     "@MlindoTheVocalistOFFICIAL",
+     "Mlindo The Vocalist"
+    ],
+    [
+     "@Tylaofficial",
+     "Tyla"
+    ]
+   ]
+  },
+  {
+   "id": "afrobeats",
+   "energy": 3,
+   "title": "Afrobeats",
+   "description": "Official Afrobeats channels",
+   "channels": [
+    [
+     "@BurnaBoy",
+     "Burna Boy"
+    ],
+    [
+     "@temsbaby",
+     "Tems"
+    ]
+   ]
+  },
+  {
+   "id": "rnb",
+   "energy": 2,
+   "title": "R&B",
+   "description": "Official R&B channels",
+   "channels": [
+    [
+     "@AliciaKeys",
+     "Alicia Keys"
+    ]
+   ]
+  },
+  {
+   "id": "soul",
+   "energy": 1,
+   "title": "Soul",
+   "description": "Official Soul channels",
+   "channels": [
+    [
+     "@Aretha",
+     "Aretha Franklin"
+    ]
+   ]
+  },
+  {
+   "id": "hip-hop",
+   "energy": 3,
+   "channelTags": {"@TravisScottXX": {"energy": 4}, "@officialfuturevideos": {"energy": 4}},
+   "title": "Hip-Hop",
+   "description": "Official Hip-Hop channels",
+   "channels": [
+    [
+     "@kendricklamar",
+     "Kendrick Lamar"
+    ],
+    [
+     "@jcole",
+     "J. Cole"
+    ],
+    [
+     "@TravisScottXX",
+     "Travis Scott"
+    ],
+    [
+     "@officialfuturevideos",
+     "Future"
+    ]
+   ]
+  },
+  {
+   "id": "jazz",
+   "energy": 1,
+   "title": "Jazz",
+   "description": "Official Jazz channels",
+   "channels": [
+    [
+     "@MilesDavis",
+     "Miles Davis"
+    ]
+   ]
+  },
+  {
+   "id": "pop",
+   "energy": 3,
+   "title": "Pop",
+   "description": "Official Pop channels",
+   "channels": [
+    [
+     "@TaylorSwift",
+     "Taylor Swift"
+    ]
+   ]
+  },
+  {
+   "id": "maskandi",
+   "energy": 3,
+   "title": "Maskandi",
+   "description": "Official Maskandi channels",
+   "channels": [
+    [
+     "@khuzanitv6988",
+     "Khuzani Mpungose"
+    ]
+   ]
+  },
+  {
+   "id": "kwaito",
+   "energy": 3,
+   "title": "Kwaito",
+   "description": "Official Kwaito channels",
+   "channels": [
+    [
+     "@Trompies4Life",
+     "Trompies"
+    ],
+    [
+     "@channeltkzee",
+     "channeltkzee"
+    ]
+   ]
+  },
+  {
+   "id": "house",
+   "energy": 3,
+   "title": "House",
+   "description": "Official House channels",
+   "channels": [
+    [
+     "@realblackcoffee",
+     "Black Coffee"
+    ],
+    [
+     "@Oskidoibelieve",
+     "Oskidoibelieve"
+    ]
+   ]
+  },
+  {
+   "id": "classical",
+   "energy": 1,
+   "title": "Classical",
+   "description": "Official Classical channels",
+   "channels": [
+    [
+     "@yoyoma",
+     "Yo-Yo Ma"
+    ]
+   ]
+  },
+  {
+   "id": "country",
+   "energy": 2,
+   "title": "Country",
+   "description": "Official Country channels",
+   "channels": [
+    [
+     "@DollyParton",
+     "Dolly Parton"
+    ],
+    [
+     "@morganwallen",
+     "Morgan Wallen"
+    ],
+    [
+     "@chrisstapleton",
+     "Chris Stapleton"
+    ]
+   ]
+  },
+  {
+   "id": "rock",
+   "energy": 3,
+   "title": "Rock",
+   "description": "Official Rock channels",
+   "channels": [
+    [
+     "@Queen",
+     "Queen Official"
+    ],
+    [
+     "@LinkinPark",
+     "Linkin Park"
+    ],
+    [
+     "@foofighters",
+     "Foo Fighters"
+    ]
+   ]
+  },
+  {
+   "id": "reggae",
+   "energy": 2,
+   "title": "Reggae",
+   "description": "Official Reggae channels",
+   "channels": [
+    [
+     "@BobMarley",
+     "Bob Marley"
+    ]
+   ]
+  },
+  {
+   "id": "old-school-hip-hop",
+   "energy": 3,
+   "title": "Old School Hip-Hop",
+   "description": "The golden era: 2Pac, Biggie, Nas, Dre",
+   "channels": [
+    [
+     "@2PacOfficialYT",
+     "2Pac"
+    ],
+    [
+     "@NotoriousBIG",
+     "The Notorious B.I.G."
+    ],
+    [
+     "@nas1205",
+     "Nas"
+    ],
+    [
+     "@snoopdogg",
+     "SnoopDoggTV"
+    ],
+    [
+     "@drdreyt",
+     "Dr. Dre"
+    ]
+   ]
+  },
+  {
+   "id": "private-school-piano",
+   "energy": 1,
+   "channelTags": {"@KelvinMomoProd": {"family": "piano-hub"}},
+   "title": "Private School Piano",
+   "description": "Soulful, jazzy amapiano",
+   "channels": [
+    [
+     "@KelvinMomoProd",
+     "Kelvin Momo"
+    ]
+   ]
+  },
+  {
+   "id": "sa-gospel",
+   "energy": 1,
+   "channelTags": {"@spiritofpraise": {"energy": 3}, "@myjoyouscelebration.": {"energy": 3}},
+   "title": "South African Gospel",
+   "description": "Choirs and praise from home",
+   "channels": [
+    [
+     "@myjoyouscelebration.",
+     "Joyous Celebration"
+    ],
+    [
+     "@spiritofpraise",
+     "Spirit Of Praise"
+    ],
+    [
+     "@dubeconnectionenterprise",
+     "Dube Connection"
+    ],
+    [
+     "@DrTumi",
+     "Dr Tumi"
+    ]
+   ]
+  }
+ ],
+ "deep_tech": [
+  {
+   "id": "deep-tech",
+   "title": "Deep tech",
+   "description": "",
+   "channels": [
+    [
+     "@MKBHD",
+     "Marques Brownlee"
+    ],
+    [
+     "@LinusTechTips",
+     "Linus Tech Tips"
+    ],
+    [
+     "@Mrwhosetheboss",
+     "Mrwhosetheboss"
+    ],
+    [
+     "@Fireship",
+     "Fireship"
+    ]
+   ]
+  }
+ ]
+}
