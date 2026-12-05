@@ -31,7 +31,15 @@ _Screenshots captured on Android TV. Video imagery and app marks identify the co
 
 ## Network and security
 
-Haven is also a hands-on networking and Java project. The receiver and diagnostics expose engineering work that a launcher screenshot can’t show.
+Haven is also a hands-on networking and Java project. The player prepares upcoming streams while the current video is playing.
+
+### How Haven preloads tracks
+
+1. **Resolve up to three tracks ahead.** Haven ranks candidates for the current station and mood, finds playable music videos, and keeps a short reserve per profile and view mode. It rechecks each entry before playback and replaces stale or ineligible picks. [Song reserve](home-launcher/src/com/homeswitch/launcher/SongReserve.java) · [Video resolution](home-launcher/src/com/homeswitch/launcher/MusicFeeds.java)
+2. **Warm the very next stream when supported.** Haven can prepare a native stream asynchronously or warm one muted YouTube player in the background when there’s enough memory. Private music playback uses the current checked embed. The reserve stores track references and metadata, while video streams during playback. [Stream preparation](home-launcher/src/com/homeswitch/launcher/Backdrop.java)
+3. **Measure the handoff.** Player logs report page load, first byte, time to playing, and the gap during the switch. Those timings help separate network delay from a slow player start. [Playback timing](home-launcher/src/com/homeswitch/launcher/Backdrop.java)
+
+### LAN security and diagnostics
 
 | Area | What the code demonstrates |
 | :--- | :--- |
