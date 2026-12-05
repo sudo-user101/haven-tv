@@ -29,6 +29,20 @@ The dock changes the preview as you move through apps. Open a trailer full scree
 
 _Screenshots captured on Android TV. Video imagery and app marks identify the content and services shown._
 
+## The details between screens
+
+**Press Up. The preview keeps playing.** Haven changes the framing as the dock and title slide away. Press Back and the dock returns to the focused app, the sound fades, and an active player carries its position back into the preview.
+
+**Move fast through the dock.** The loading state follows the app you’ve landed on. A short settle window lets quick remote presses pass before another preview starts.
+
+**Keep the next track ready.** Haven plans three picks ahead, stages the next stream when resources allow, and saves heavier lookups for when navigation settles. Apex can help trace whether a delay came from rendering, memory pressure, or stream startup.
+
+![A real TV recording of a music preview going full screen and returning to the dock](docs/screenshots/preview-transition.gif)
+
+*Captured on a Haven TV development build.*
+
+[Read the playback and interaction audit](docs/PLAYBACK_AND_INTERACTION.md)
+
 ## Network and security
 
 Haven is also a hands-on networking and Java project. The player prepares upcoming streams while the current video is playing.
