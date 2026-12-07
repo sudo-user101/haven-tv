@@ -27,7 +27,7 @@ final class MusicSequence {
             "\\b(?:feat\\.?|ft\\.?|featuring)\\s+([^()\\[\\]{}]+)", Pattern.CASE_INSENSITIVE);
 
     enum Channel {
-        DEFAULT("Default", ""), HIP_HOP("Hip-Hop", "hip-hop"), RNB("R&B", "rnb"),
+        DEFAULT("Auto", ""), HIP_HOP("Hip-Hop", "hip-hop"), RNB("R&B", "rnb"),
         ROCK("Rock", "rock"), HOUSE("House", "house"), AMAPIANO("Amapiano", "amapiano");
 
         final String label, catalogueId;
@@ -96,14 +96,37 @@ final class MusicSequence {
         final String day;
         final Target target;
 
+        final boolean partyDj;
+
         Window(String day, Target target) {
+            this(day, target, false);
+        }
+
+        Window(String day, Target target, boolean partyDj) {
             this.day = day;
             this.target = target;
+            this.partyDj = partyDj;
         }
 
         boolean matches(Window other) {
-            return other != null && day.equals(other.day) && target == other.target;
+            return other != null && day.equals(other.day) && target == other.target && partyDj == other.partyDj;
         }
+    }
+
+    static Window partyWindow(long now, long selectedAt) {
+        // A brief late-night selection should start with singles.
+        boolean dj = selectedAt > 0 && now - selectedAt >= 3 * 3_600_000L && partyNight(now);
+        return new Window(day(now), Target.PARTY, dj);
+    }
+
+    static boolean partyNight(long now) {
+        int hour = local(now).getHour();
+        return hour >= 21 || hour < 6;
+    }
+
+    static double partyEnergyBias(int band, long now) {
+        if (band == 3) return partyNight(now) || local(now).getHour() < 17 ? 1.5 : .55;
+        return 0;
     }
 
     static String day(long now) {
@@ -210,6 +233,10 @@ final class MusicSequence {
         return infer(genre, catalogueBand, detailsGenre, channelBand, family, artist, title, upload, false);
     }
 
+    private static final java.util.regex.Pattern MELLOW_TAKE = java.util.regex.Pattern.compile(
+            "(?i)\\b(?:ballad|acoustic(?: version| performance| session)?|slow jam[s]?|stripped(?: down)? version|"
+                    + "unplugged(?: version| performance)?|piano version)\\b");
+
     static Song infer(String genre, int catalogueBand, String detailsGenre, int channelBand, String family,
                       String artist, String title, String upload, boolean explicit) {
         String catalogue = genreKey(genre), details = genreKey(detailsGenre);
@@ -230,8 +257,9 @@ final class MusicSequence {
         if (higher) band++;
         boolean knownMellow = artist != null && "juicewrld".equals(MusicRules.artistKey(artist).replace(" ", ""))
                 && "luciddreams".equals(SongMatch.normalize(title).replace(" ", ""));
-        if (knownMellow) band = Math.min(band, 2);
-        boolean partyEvidence = !knownMellow && (band >= 4 || higher
+        boolean mellowTake = knownMellow || MELLOW_TAKE.matcher(cues).find();
+        if (mellowTake) band = Math.min(band, 2);
+        boolean partyEvidence = !mellowTake && (band >= 4 || higher
                 || specificDetails >= 3 || specificCatalogue >= 3);
         String transitionGenre = specificDetails > 0 ? details : catalogue.isEmpty() ? details : catalogue;
         return new Song(Math.max(1, Math.min(4, band)), genreFamily(transitionGenre), family, artist,
@@ -245,7 +273,7 @@ final class MusicSequence {
 
     private static int subgenre(String genre) {
         if (genre.contains("trap") || genre.contains("party-amapiano") || genre.contains("bacardi")) return 4;
-        if (genre.contains("praise") || genre.contains("log-drum") || genre.contains("mainstream-hip-hop")
+        if (genre.contains("praise") || genre.contains("log-drum") || genre.contains("mainstream-hip-hop") || genre.contains("club-hip-hop")
                 || genre.contains("upbeat-r&b")) return 3;
         if (genre.contains("chill-hip-hop") || genre.contains("deep-amapiano")) return 2;
         if (genre.contains("worship") || genre.contains("neo-soul") || genre.contains("private-school")

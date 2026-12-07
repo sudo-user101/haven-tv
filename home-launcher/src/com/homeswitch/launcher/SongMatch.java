@@ -29,7 +29,8 @@ final class SongMatch {
 
     private static final String UPLOAD_LABEL = "(?:(?:official )?(?:fan music |music |fan |live )?video|"
             + "(?:official )?audio(?: only| with (?:a )?picture)?|unreleased(?: song)?|"
-            + "visuali[sz]er|lyric video|lyrics|hd|4k|explicit|performed live|"
+            + "visuali[sz]er|(?:official )?lyric video|lyrics|hd|4k|explicit(?: video)?|uncensored|uncut|"
+            + "clean(?: version| edit)?|radio(?: edit| version)|non[- ]explicit|censored|performed live|"
             + "live(?: (?:at|from|in|on|session|performance)\\b[^)\\]]*)?)";
     private static final java.util.regex.Pattern UPLOAD_SUFFIX = java.util.regex.Pattern.compile(
             "(?i)\\s*(?:[-–—]\\s*)?[\\[(]\\s*" + UPLOAD_LABEL + "\\s*[)\\]]\\s*$"
@@ -60,7 +61,7 @@ final class SongMatch {
         }
     }
 
-    private static String stripUpload(String value) {
+    static String stripUpload(String value) {
         if (value == null) return "";
         value = value.trim();
         while (true) {

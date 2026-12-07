@@ -20,6 +20,21 @@ public final class MusicSequenceTest {
     };
 
     public static void main(String[] args) {
+        long late = java.time.ZonedDateTime.of(2026, 12, 5, 23, 0, 0, 0, MusicSequence.ZONE)
+                .toInstant().toEpochMilli();
+        long hour = 3_600_000L;
+        check(!MusicSequence.partyWindow(late, late - hour).partyDj, "A short late-night Party starts with singles");
+        check(MusicSequence.partyWindow(late, late - 14 * hour).partyDj, "A long Party can serve DJ sets at night");
+        check(!MusicSequence.partyWindow(late - 5 * hour, late - 14 * hour).partyDj, "Evening cannot trigger late DJ sets");
+        check(!MusicSequence.partyWindow(late, 0).partyDj, "Old settings do not invent a Party start");
+        check(MusicSequence.partyEnergyBias(3, late) > MusicSequence.partyEnergyBias(4, late),
+                "Late Party favours a groove over nonstop hype");
+        check(MixRules.djVisual("Smooth R&B Live DJ Set") && !MixRules.djVisual("R&B playlist"),
+                "Late Party only seeks videos advertised as live DJ sets");
+        MusicSequence.Song acoustic = MusicSequence.infer("Trap", 4, null, 4, null,
+                "Example", "Same Song", "Same Song (Acoustic Version)");
+        check(MusicSequence.Target.CHILL.accepts(acoustic) && !MusicSequence.Target.PARTY.accepts(acoustic),
+                "A calm take outweighs a hype genre");
         MusicSequence.Song afro = new MusicSequence.Song(3, "Afrobeats", null, "davido", "With You");
         MusicSequence.Song rnb = new MusicSequence.Song(3, "R&B", null, "artist", "Dance track");
         MusicSequence.Song quiet = new MusicSequence.Song(1, "R&B", null, "artist", "Quiet track");
@@ -86,7 +101,7 @@ public final class MusicSequenceTest {
         check(infer("Amapiano", 3, "Deep Amapiano", 0, "Song").band == 2, "Deep piano is mellow");
         check(infer("Amapiano", 3, "Log Drum Amapiano", 0, "Song").band == 3, "Log drum is lively");
         check(infer("South African Gospel", 1, "Gospel", 3, "Song").band == 3, "Channel praise tag wins over broad genre");
-        check(infer("Hip-Hop", 3, "Hip Hop/Rap", 4, "Song (Slowed Acoustic)").band == 3, "Title lowers tagged energy once");
+        check(infer("Hip-Hop", 3, "Hip Hop/Rap", 4, "Song (Slowed)").band == 3, "Slowed title lowers tagged energy once");
         check(infer("Worship", 1, null, 0, "Song (Acoustic)").band == 1, "Band clamps low");
         check(infer("Trap", 0, null, 0, "Song (Club Remix)").band == 4, "Band clamps high");
         check(infer("R&B", 2, null, 0, "Nightclub").band == 2, "Title cues use word boundaries");

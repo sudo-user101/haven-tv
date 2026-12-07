@@ -84,27 +84,54 @@ final class MusicDiscovery {
     }
 
     static List<Query> queries(List<String[]> artists, List<String> genres, int year) {
+        return queries(artists, genres, year, MusicSequence.Target.ANY, false);
+    }
+
+    static List<Query> queries(List<String[]> artists, List<String> genres, int year,
+                               MusicSequence.Target target, boolean shortage) {
         List<Query> queries = new ArrayList<>();
+        boolean chill = target == MusicSequence.Target.CHILL || target == MusicSequence.Target.WIND_DOWN;
+        boolean party = target == MusicSequence.Target.PARTY;
+        if (party && shortage) {
+            Set<String> partyGenres = new java.util.LinkedHashSet<>();
+            for (String genre : genres) partyGenres.add(partyGenre(genre));
+            for (String genre : partyGenres)
+                queries.add(new Query("upbeat dance " + genre + " official music videos", null, null, genre));
+            if (!queries.isEmpty()) return queries;
+        }
         for (int i = 0; i < Math.max(artists.size(), genres.size()); i++) {
             if (i < artists.size()) {
                 String[] artist = artists.get(i);
                 queries.add(new Query(artist[1] + " official music video", artist[1], artist[0], artist[2]));
-                queries.add(new Query(artist[1] + " live performance", artist[1], artist[0], artist[2]));
+                if (!shortage && !chill && !party)
+                    queries.add(new Query(artist[1] + " live performance", artist[1], artist[0], artist[2]));
             }
             if (i < genres.size()) {
                 String genre = genres.get(i);
                 String search = "2010s Pop".equals(genre) ? "2010s pop throwback hits official music video"
                         : "Congolese Music".equals(genre) ? "Congolese rumba ndombolo soukous official music video"
                         : genre + " new songs " + year;
+                if (chill) search = "mellow " + genre + " official music videos";
+                else if (party) search = "upbeat dance " + genre + " official music videos";
                 queries.add(new Query(search, null, null, genre));
             }
-            if (i < artists.size()) {
+            if (!shortage && !chill && !party && i < artists.size()) {
                 String[] artist = artists.get(i);
                 queries.add(new Query(artist[1] + " unreleased", artist[1], artist[0], artist[2], false, true));
                 queries.add(new Query(artist[1] + " unreleased song", artist[1], artist[0], artist[2], false, true));
             }
         }
         return queries;
+    }
+
+    private static String partyGenre(String genre) {
+        String key = MusicSequence.genreKey(genre);
+        switch (MusicSequence.genreFamily(key)) {
+            case "hip-hop": return "Club Hip-Hop";
+            case "amapiano": return "Party Amapiano";
+            case "r&b": return "Upbeat R&B";
+            default: return genre;
+        }
     }
 
     static List<AreaFinder.Video> select(Query query, List<AreaFinder.Video> results, Set<String> excluded,

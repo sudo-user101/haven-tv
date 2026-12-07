@@ -11,6 +11,18 @@ public final class MusicDiscoveryTest {
 
     public static void main(String[] args) {
         MusicDiscovery rotation = new MusicDiscovery();
+        List<MusicDiscovery.Query> chill = MusicDiscovery.queries(Collections.<String[]>emptyList(),
+                Collections.singletonList("Hip-Hop"), 2026, MusicSequence.Target.CHILL, true);
+        check(chill.get(0).text.startsWith("mellow Hip-Hop"), "Chill uses a mood-specific track search");
+        List<MusicDiscovery.Query> party = MusicDiscovery.queries(Collections.<String[]>emptyList(),
+                Collections.singletonList("Afrobeats"), 2026, MusicSequence.Target.PARTY, true);
+        check(party.get(0).text.startsWith("upbeat dance Afrobeats"), "Party searches for dance tracks");
+        List<MusicDiscovery.Query> partyRefill = MusicDiscovery.queries(
+                Collections.singletonList(new String[]{ARTIST, "The Band", "Hip-Hop"}),
+                Collections.singletonList("Hip-Hop"), 2026, MusicSequence.Target.PARTY, true);
+        check(partyRefill.size() == 1 && partyRefill.get(0).artist == null
+                        && "Club Hip-Hop".equals(partyRefill.get(0).genre),
+                "Party shortage prioritizes club tracks over general artist uploads");
         List<MusicDiscovery.Query> queries = MusicDiscovery.queries(Collections.singletonList(
                 new String[]{ARTIST, "The Band", "Rock"}), Collections.singletonList("Jazz"), 2026);
         String[] expected = {"The Band official music video", "The Band live performance", "Jazz new songs 2026", "The Band unreleased", "The Band unreleased song",

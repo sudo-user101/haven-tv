@@ -133,9 +133,33 @@ final class ShelfItem {
         return title != null && musicCleanUpload ? title + " [Non Explicit]" : title;
     }
 
+    private String creditTitle, creditArtist, creditUpload;
+    private String[] displayCredit;
+
+    private String[] displayCredit() {
+        if (creditTitle != title || creditArtist != channelName || creditUpload != musicUploadTitle) {
+            creditTitle = title;
+            creditArtist = channelName;
+            creditUpload = musicUploadTitle;
+            displayCredit = music() && !mix() ? SongVideo.collaborationDisplay(title, channelName, musicUploadTitle) : null;
+        }
+        return displayCredit;
+    }
+
+    String songDisplayTitle() {
+        String[] credit = displayCredit();
+        return musicDisplayTitle(credit == null ? title : credit[0]);
+    }
+
+    String songDisplayArtist() {
+        String[] credit = displayCredit();
+        return credit == null ? pillChannelName() : credit[1];
+    }
+
     String songAndArtist() {
-        String label = musicDisplayTitle(title);
-        return channelName == null || channelName.isEmpty() ? label : label + " · " + channelName;
+        String label = songDisplayTitle();
+        String artist = songDisplayArtist();
+        return artist == null || artist.isEmpty() ? label : label + " · " + artist;
     }
 
     boolean youtubeCreator() {

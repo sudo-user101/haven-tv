@@ -85,6 +85,20 @@ final class MixRules {
         }
     }
 
+    static boolean djVisual(String title) {
+        String label = words(title == null ? "" : title);
+        return contains(label, "dj set") || contains(label, "live dj")
+                || contains(label, "live mixing") || contains(label, "dj mix live");
+    }
+
+    static List<MusicDiscovery.Query> partyDjQueries(Taste taste) {
+        List<MusicDiscovery.Query> queries = new ArrayList<>();
+        for (String genre : taste.genres)
+            queries.add(new MusicDiscovery.Query("smooth " + genre + " live DJ set tracklist",
+                    null, null, genre, true));
+        return queries;
+    }
+
     static List<MusicDiscovery.Query> queries(Taste taste, MusicSequence.Target target, DayPart part) {
         List<MusicDiscovery.Query> queries = new ArrayList<>();
         if (taste.genres.isEmpty()) return queries;

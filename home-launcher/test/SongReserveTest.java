@@ -4,6 +4,9 @@ final class SongReserveTest {
     private static final long H = 3600_000L;
 
     public static void main(String[] args) {
+        check(SongReserve.refillDelay(1, 8) == 20_000, "a shortage keeps retrying after repeated misses");
+        check(SongReserve.refillDelay(1, 0) < SongReserve.refillDelay(2, 0), "urgency increases below two");
+        check(SongReserve.refillDelay(3, 0) == 45_000, "a full queue needs only a periodic check");
         long now = 100 * H;
         SongReserve r = new SongReserve();
         check(r.add(entry("a", "ch1", now, "EVENING")), "add first");

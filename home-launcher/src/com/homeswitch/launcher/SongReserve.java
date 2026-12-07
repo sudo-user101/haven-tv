@@ -14,7 +14,13 @@ import java.util.Set;
  * dropped and the planner replaces them with fresh picks.
  */
 final class SongReserve {
-    static final int SIZE = 3;
+    static final int SIZE = 3, MIN_READY = 2;
+
+    static long refillDelay(int ready, int misses) {
+        if (ready >= SIZE) return 45_000;
+        long base = ready < MIN_READY ? 3_000 : 8_000;
+        return misses == 0 ? base : Backoff.delayAfter(misses, base, ready < MIN_READY ? 20_000 : 45_000);
+    }
     static final long MAX_AGE = 12 * 3600_000L;
 
     interface Check { boolean ok(Entry entry); }

@@ -47,7 +47,7 @@ final class MusicFeeds {
         List<ShelfItem> pool = scoped && !batch.items.isEmpty() ? batch.items : normal;
         List<ShelfItem> allowed = new ArrayList<>();
         for (ShelfItem item : pool)
-            if (MusicVideoSearch.allowed(item, scoped && mixDiscoveryEnabled(batch))
+            if (MusicVideoSearch.allowed(item, scoped && (mixDiscoveryEnabled(batch) || item.mix() && MixRules.djVisual(item.title)))
                     && (!scoped || !avoided(item, batch.discovery.avoid)
                         && !vibeOnly(item, batch.tastes))) allowed.add(item);
         return allowed;
@@ -530,7 +530,7 @@ final class MusicFeeds {
         if (batch == null || !batch.matches(profile, mode)) return;
         Discovery state = batch.discovery;
         long now = SystemClock.elapsedRealtime();
-        if (state.shortageAt > 0 && now - state.shortageAt < 15_000) return;
+        if (state.shortageAt > 0 && now - state.shortageAt < 8_000) return;
         state.shortageAt = now;
         if (discovering != state) state.rotation.request();
         state.radioDue = true;
@@ -1074,7 +1074,11 @@ final class MusicFeeds {
         if (batch == null || !feeds.online() || Workers.lowPower()) return;
         final Discovery state = batch.discovery;
         long elapsed = SystemClock.elapsedRealtime();
-        boolean youtubeDue = state.rotation.due() && Backoff.mayRetry(state.failedAt, state.failures, elapsed);
+        boolean shortage = state.shortageAt > 0 && elapsed - state.shortageAt < 60_000;
+        long retryDelay = shortage ? Backoff.delayAfter(state.failures, 12_000, 45_000)
+                : Backoff.delayAfter(state.failures);
+        boolean canRetry = state.failures == 0 || elapsed >= state.failedAt + retryDelay;
+        boolean youtubeDue = state.rotation.due() && canRetry;
         boolean radioDue = (state.radioDue || state.radioTasteDue || state.radioRetryAt > 0) && elapsed >= state.radioRetryAt;
         if (!batch.loading && state.followDue && elapsed >= state.followRetryAt) {
             prefetchFollow(app, feeds, batch);
@@ -1086,7 +1090,7 @@ final class MusicFeeds {
             return;
         }
         if (!state.rotation.due()) return;
-        if (!Backoff.mayRetry(state.failedAt, state.failures, elapsed)) {
+        if (!canRetry) {
             if (!state.retryScheduled) {
                 state.retryScheduled = true;
                 main.postDelayed(new Runnable() { @Override public void run() {
@@ -1094,7 +1098,7 @@ final class MusicFeeds {
                     Batch current = active;
                     if (current != null && current.discovery == state && !Workers.lowPower())
                         maybeDiscover(app, feeds, current);
-                } }, state.failedAt + Backoff.delayAfter(state.failures) - elapsed);
+                } }, state.failedAt + retryDelay - elapsed);
             }
             return;
         }
@@ -1136,12 +1140,18 @@ final class MusicFeeds {
         }
         final MixRules.Taste taste = new MixRules.Taste(mixGenres, artists);
         long moodAt = System.currentTimeMillis();
-        MusicSequence.Target target = ModePrefs.musicWindow(app, batch.profile, batch.mode, moodAt).target;
+        MusicSequence.Window window = ModePrefs.musicWindow(app, batch.profile, batch.mode, moodAt);
+        MusicSequence.Target target = window.target;
+        boolean partyShortage = shortage && target == MusicSequence.Target.PARTY;
         boolean couple = !specificStation && ViewingModes.COUPLE.equals(batch.mode);
         boolean quietCouple = couple && (target == MusicSequence.Target.CHILL || target == MusicSequence.Target.WIND_DOWN
                 || target == MusicSequence.Target.NIGHT || target == MusicSequence.Target.MORNING);
         List<MusicDiscovery.Query> mixes = Collections.emptyList();
-        if ((!specificStation || station == MusicSequence.Channel.AMAPIANO)
+        if (!partyShortage && window.partyDj && (!specificStation || station == MusicSequence.Channel.AMAPIANO)) {
+            List<String> djGenres = mixGenres.isEmpty() ? genres : mixGenres;
+            mixes = MixRules.partyDjQueries(new MixRules.Taste(djGenres, artists));
+        } else if (!partyShortage && target != MusicSequence.Target.PARTY
+                && (!specificStation || station == MusicSequence.Channel.AMAPIANO)
                 && mixDiscoveryEnabled(batch) && !mixGenres.isEmpty()) {
             mixes = MixRules.queries(taste, target, ModePrefs.musicMood(app, batch.profile, batch.mode, batch.tastes, moodAt));
             if (quietCouple) {
@@ -1149,9 +1159,9 @@ final class MusicFeeds {
                         null, null, "R&B", true));
             }
         }
-        List<MusicDiscovery.Query> songs = MusicDiscovery.queries(artists, genres,
-                java.util.Calendar.getInstance().get(java.util.Calendar.YEAR));
-        if (couple && (batch.tastes.musicGenres.contains("afrobeats") || batch.tastes.musicGenres.contains("congolese"))) {
+        List<MusicDiscovery.Query> songs = MusicDiscovery.queries(artists, genres, java.util.Calendar.getInstance().get(java.util.Calendar.YEAR),
+                target, shortage);
+        if (!partyShortage && couple && (batch.tastes.musicGenres.contains("afrobeats") || batch.tastes.musicGenres.contains("congolese"))) {
             songs.add(0, new MusicDiscovery.Query("Nigerian Afrobeats R&B collaborations official music video",
                     null, null, "Afrobeats"));
             songs.add(1, new MusicDiscovery.Query("Afrobeats highlife crossover official music video",
@@ -1169,7 +1179,7 @@ final class MusicFeeds {
             if (songs.isEmpty()) songs.add(new MusicDiscovery.Query(
                     station.label + " official music videos", null, null, station.label));
         }
-        boolean relatedTurn = !specificStation && state.relatedTurn && !state.related.isEmpty();
+        boolean relatedTurn = !partyShortage && !specificStation && state.relatedTurn && !state.related.isEmpty();
         final MusicDiscovery.Query query = state.rotation.take(relatedTurn
                 ? Collections.singletonList(state.related.peek()) : songs, mixes, relatedTurn);
         if (query != null && !query.mix) {
@@ -1205,7 +1215,7 @@ final class MusicFeeds {
                 excluded.addAll(recent);
                 Workers.NETWORK.execute(new Runnable() { @Override public void run() {
                     search(app, feeds, state, query, channelGenres, taste, catalogueArtists, bands,
-                            pool, recent, excluded, mixesEnabled);
+                            pool, recent, excluded, mixesEnabled, partyShortage);
                 } });
             }
         });
@@ -1214,7 +1224,7 @@ final class MusicFeeds {
     private void search(final Context app, final Feeds feeds, final Discovery state, final MusicDiscovery.Query query,
                         Map<String, String> channelGenres, MixRules.Taste taste, List<String> catalogueArtists,
                         Map<String, Integer> bands, Set<String> pool, final Set<String> recent,
-                        Set<String> excluded, boolean mixesEnabled) {
+                        Set<String> excluded, boolean mixesEnabled, boolean partyShortage) {
         final List<ShelfItem> found = new ArrayList<>();
         boolean failed = false;
         try {
@@ -1252,7 +1262,9 @@ final class MusicFeeds {
                                 ShelfItem song = searchSong(video, genre, query.artist);
                                 if (video.artist || video.verified || channelGenres.containsKey(video.channelId)
                                         || video.channelId.equals(query.channelId)) song.musicArtistChannel = video.channelId;
+                                if (partyShortage && !verifyPartyUpload(song, video)) continue;
                                 found.add(song);
+                                if (partyShortage && found.size() >= SongReserve.SIZE) break;
                             }
                         }
                     }
@@ -1311,6 +1323,7 @@ final class MusicFeeds {
                     || checked >= MusicDiscovery.BATCH_SIZE * 2) break;
             if (!MixRules.candidate(video) || !SongVideo.mixTitle(video.title, video.duration)
                     || excluded.contains(video.id) && !pool.contains(video.id)
+                    || query.text.contains("live DJ set") && !MixRules.djVisual(video.title)
                     || !seen.add(video.id)) continue;
             checked++;
             try {
@@ -1376,6 +1389,21 @@ final class MusicFeeds {
         } catch (IOException | IllegalArgumentException e) {
             return 0;
         }
+    }
+
+    private static boolean verifyPartyUpload(ShelfItem song, AreaFinder.Video result) {
+        if (!MusicVideoSearch.officialIdentity(song)
+                || SongVideo.officialTier(result.title) != SongVideo.Tier.VIDEO) return false;
+        AreaFinder.Video playable = seedUpload(result.id);
+        if (playable == null || !result.channelId.equals(playable.channelId)
+                || !SongVideo.savedIdentity(playable.title, playable.channel, song.channelName, song.title, true))
+            return false;
+        song.musicUploadTitle = playable.title;
+        song.musicVideoChannel = playable.channel;
+        song.musicSeconds = playable.duration;
+        song.musicExplicitUpload |= playable.explicitLyrics;
+        song.musicTrackVerified = true;
+        return MusicVideoSearch.ready(song, false);
     }
 
     static ShelfItem searchSong(AreaFinder.Video video, String genre, String artist) {

@@ -37,7 +37,7 @@ final class ForYou {
         Discovery.Identity discoveryIdentity;
         Discovery.MusicType musicType = Discovery.MusicType.UNKNOWN;
         MusicRadio.Track radio;
-        boolean shared, sharedRelated;
+        boolean shared, sharedRelated, djVisual;
         int coupleSources;
         String verifiedArtistChannel, artistId, creatorName;
         final double rating;

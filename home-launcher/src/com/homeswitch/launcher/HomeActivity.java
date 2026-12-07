@@ -1621,6 +1621,8 @@ public class HomeActivity extends Activity implements Feeds.Listener {
         feeds.invalidateItems(MusicRules.PACKAGE);
         if (lowPower || pausedAt >= 0) { feedsChangedWhileIdle = true; return; }
         if (resumed && MusicRules.PACKAGE.equals(currentPkg)) {
+            nextHeadRetryAt = 0;
+            if (!reservePlanning) scheduleReservePlan(600);
             h.removeCallbacks(refreshDiscoveredMusic);
             h.postDelayed(refreshDiscoveredMusic, 250);
         }
@@ -3039,6 +3041,9 @@ public class HomeActivity extends Activity implements Feeds.Listener {
                 if (tracklist != null) {
                     final String profile = scopeProfile == null ? AppPrefs.currentId(context) : scopeProfile;
                     final String mode = scopeMode == null ? ModePrefs.get(context, profile).active.id : scopeMode;
+                    if (song.band == 2 && MixRules.djVisual(item.title)
+                            && ModePrefs.musicWindow(context, profile, mode, System.currentTimeMillis()).partyDj)
+                        song = MusicSequence.band(song, 3);
                     tracklist = tracklist.eligible(new java.util.function.Predicate<MixTracklist.Track>() {
                         @Override public boolean test(MixTracklist.Track track) {
                             return track.artist == null || !Feeds.get(context).music.avoidMixTrack(profile, mode, track, context);
@@ -3086,6 +3091,7 @@ public class HomeActivity extends Activity implements Feeds.Listener {
                 tile, item.views, item.published, item.musicWeight,
                 ModeEffects.moodWeight(context, mood, item), parent, recording, rating, song,
                 titleParent, item.previewUrl != null && !item.plexTrailer, tracklist, item.musicVersion == null);
+        feature.djVisual = item.mix() && MixRules.djVisual(item.title);
         if (rotation) {
             if (recording != null) {
                 DiscoveryMetadata.music(context, item, feature);
@@ -3566,7 +3572,8 @@ public class HomeActivity extends Activity implements Feeds.Listener {
         ModeTastes tastes = ModePrefs.tastes(this, profile, mode);
         return musicLyricsAllowed(item)
                 && musicArtistAllowed(item, tastes)
-                && MusicVideoSearch.allowed(item, MusicFeeds.mixDiscoveryEnabled(mode, tastes))
+                && MusicVideoSearch.allowed(item, MusicFeeds.mixDiscoveryEnabled(mode, tastes)
+                        || partyDjAllowed(item, profile, mode))
                 && MusicVideoSearch.ready(item, liveDue && item.youtubeId != null
                         && item.youtubeId.equals(approvedLiveUpload));
     }
@@ -6634,7 +6641,7 @@ public class HomeActivity extends Activity implements Feeds.Listener {
         com.homeswitch.motion.Motion.propertyAnimator(titleBlock).alpha(0f).setDuration(180).withEndAction(new Runnable() {
             @Override public void run() {
                 if (it == null) { title.setText(""); subtitle.setText(""); logo.setImageDrawable(null); return; }
-                title.setText(it.title == null ? "" : it.musicDisplayTitle(it.title.toUpperCase()));
+                title.setText(it.title == null ? "" : it.songDisplayTitle().toUpperCase(java.util.Locale.ROOT));
                 // Xiaomi TV+ shows just the title: never which YouTube channel a video came from.
                 boolean noSource = "com.mitv.tvhome.mitvplus".equals(currentPkg);
                 subtitle.setText(noSource ? "" : it.subtitle);
@@ -7373,9 +7380,9 @@ public class HomeActivity extends Activity implements Feeds.Listener {
             // Song in semibold white, artist quieter beside it — the Apple Music "now playing" line.
             else if (item.music() && item.youtubePillLabel() == null && recording != null
                     && recording.title != null && !recording.title.isEmpty() && recording.artist != null && !recording.artist.isEmpty())
-                setFullPlayerTitle(item.musicDisplayTitle(recording.title), recording.artist, false);
+                setFullPlayerTitle(item.songDisplayTitle(), item.songDisplayArtist(), false);
             else if (item.music() && item.youtubePillLabel() == null && item.channelName != null && !item.channelName.isEmpty())
-                setFullPlayerTitle(item.musicDisplayTitle(item.title), item.channelName, false);
+                setFullPlayerTitle(item.songDisplayTitle(), item.songDisplayArtist(), false);
             else setFullPlayerTitle(playerName(item, channel), null, false);
             if (trailer) {
                 if (channelPhoto != null) pillSlot.show(PillSlotState.Content.PERSON, channelPhoto, item.title);
@@ -7955,6 +7962,7 @@ public class HomeActivity extends Activity implements Feeds.Listener {
         if (dislikeAdvance == null) nextDeadline = nextCountdownMs = 0;
         fullNext = null;
         fullNextPlan = null;
+        warmedMusicPlan = null;
         fullMusicPick = null;
         fullMusicWindow = null;
         fullNextImage = null;
@@ -8070,7 +8078,8 @@ public class HomeActivity extends Activity implements Feeds.Listener {
                         || !ModeEffects.allowed(HomeActivity.this, tastes.avoid, item)
                         || item.modeInterest != null && !tastes.interests.contains(item.modeInterest)
                         || blockTech && ModeVideoPolicy.deepTech(item.channelId, item.title, catalogue.deepTech)) return false;
-                if (music && (!stationAllows(item, channel, target) || !MusicVideoSearch.allowed(item, MusicFeeds.mixDiscoveryEnabled(mode, tastes))
+                if (music && (!stationAllows(item, channel, target) || !MusicVideoSearch.allowed(item, MusicFeeds.mixDiscoveryEnabled(mode, tastes)
+                        || partyDjAllowed(item, profile, mode))
                         || musicUnavailable(item) || !musicArtistAllowed(item, tastes) || !ViewingModes.DEFAULT.equals(mode) && !modeGenres.isEmpty()
                         && (item.channelName == null || !modeArtists.contains(MusicRules.artistKey(item.channelName)))
                         && !modeGenres.contains(MusicSequence.genreKey(item.musicGenre)))) return false;
@@ -8110,16 +8119,33 @@ public class HomeActivity extends Activity implements Feeds.Listener {
     private int reservePlanToken;
     private boolean reservePlanning;
     private int reserveMisses;
+    private long nextHeadRetryAt;
+    private FullNextPlan<ShelfItem> warmedMusicPlan;
+
+    private void warmQueuedMusic() {
+        if (!fullscreen || fullNextPlan == null || fullNextPlan == warmedMusicPlan
+                || fullNext == null || !fullNext.music() || nextTransition || showingNext()
+                || backdrop.playbackPaused() || backdrop.fullPosition() < 4_000
+                || backdrop.bufferedAhead() < 4) return;
+        warmedMusicPlan = fullNextPlan;
+        musicPortrait(fullNext, null);
+        if (!MusicRules.privatePlayback(fullNextPlan.mode)) backdrop.prepareNext(fullNext, false);
+    }
 
     /** One background planning pass that appends a song to the reserve instead of choosing the next one. */
     private final class ReservePlan {
         final int token = reservePlanToken, shown = showToken;
+        final int ready;
         final String scope;
         final java.util.Set<String> excluded;
-        ReservePlan(String scope, java.util.Set<String> excluded) { this.scope = scope; this.excluded = excluded; }
+        ReservePlan(String scope, java.util.Set<String> excluded, int ready) {
+            this.scope = scope;
+            this.excluded = excluded;
+            this.ready = ready;
+        }
         boolean valid(String tile, String profile, String mode) {
             return token == reservePlanToken && tile.equals(currentPkg) && currentScope(profile, mode)
-                    && (fullscreen || shown == showToken && MusicRules.PACKAGE.equals(tile) && videoShowing)
+                    && shown == showToken && (fullscreen || MusicRules.PACKAGE.equals(tile) && videoShowing)
                     && resumed && pausedAt < 0 && !lowPower;
         }
     }
@@ -8133,8 +8159,9 @@ public class HomeActivity extends Activity implements Feeds.Listener {
         catch (org.json.JSONException e) { return null; }
     }
 
-        private boolean reserveEligible(ShelfItem song) {
-        return song != null && song.music() && !song.mix() && song.youtubeId != null;
+    private boolean reserveEligible(ShelfItem song) {
+        return song != null && song.music() && !song.mix() && song.youtubeId != null
+                && !MusicVideoSearch.live(song);
     }
 
     /** Re-check a stored song against everything that may have changed since it was planned. */
@@ -8162,16 +8189,48 @@ public class HomeActivity extends Activity implements Feeds.Listener {
         if (reservePlanning) { scheduleReservePlan(4_000); return; }
         ShelfItem playing = current();
         if (playing == null || !(playing.music() || MusicRules.PACKAGE.equals(currentPkg))) return;
-        if (fullscreen && fullNext == null) {
-            if (!fullNextRanking && fullNextRecovery == null && !nextTransition) rankFullNext(playing);
-            scheduleReservePlan(12_000);
-            return;
-        }
-        if (fullNextRanking || Workers.interactive()) { scheduleReservePlan(4_000); return; }
         String profile = AppPrefs.currentId(this), mode = activeMode(profile);
         String scope = ModeTastes.scope(profile, mode);
         SongReserve reserve = SongReservePrefs.load(this, scope);
-        if (reserve.full() || reserveMisses >= 4) return;
+        long now = System.currentTimeMillis();
+        long elapsed = android.os.SystemClock.elapsedRealtime();
+        DayPart mood = rankingMood(profile, mode, now, true);
+        MusicSequence.Channel station = ModePrefs.channel(this, profile, mode);
+        MusicSequence.Target target = ModePrefs.musicWindow(this, profile, mode, now).target;
+        final List<ShelfItem> unique = new ArrayList<>();
+        int removed = reserve.prune(now, mood.name(), new SongReserve.Check() {
+            @Override public boolean ok(SongReserve.Entry entry) {
+                ShelfItem song = reserveSong(entry);
+                if (!queueReady(song, station, target, false) || sameQueueSong(playing, song)) return false;
+                for (ShelfItem other : unique) if (sameQueueSong(other, song)) return false;
+                unique.add(song);
+                return true;
+            }
+        });
+        if (removed > 0) {
+            SongReservePrefs.save(this, scope, reserve);
+            if (musicQueuePanel != null) renderMusicQueue();
+        }
+        int ready = readyMusicQueue(profile, mode, unique, station, target).size();
+        if (ready < SongReserve.MIN_READY && feeds.online() && !backdrop.playbackPaused())
+            feeds.music.requestIfLow(this, feeds, profile, mode);
+        if (fullscreen && fullNext == null) {
+            if (!fullNextRanking && fullNextRecovery == null && !nextTransition && elapsed >= nextHeadRetryAt) {
+                nextHeadRetryAt = elapsed + SongReserve.refillDelay(ready, ++reserveMisses);
+                rankFullNext(playing);
+            }
+            scheduleReservePlan(SongReserve.refillDelay(ready, reserveMisses));
+            return;
+        }
+        warmQueuedMusic();
+        if (ready >= SongReserve.SIZE || reserve.full() || !feeds.online() || backdrop.playbackPaused()) {
+            scheduleReservePlan(SongReserve.refillDelay(ready, reserveMisses));
+            return;
+        }
+        if (fullNextRanking || nextTransition || ready >= SongReserve.MIN_READY && Workers.interactive()) {
+            scheduleReservePlan(3_000);
+            return;
+        }
         java.util.Set<String> excluded = new java.util.HashSet<>(reserve.ids());
         excluded.add(feedId(playing));
         if (fullscreen && fullNext != null) excluded.add(feedId(fullNext));
@@ -8182,16 +8241,17 @@ public class HomeActivity extends Activity implements Feeds.Listener {
         if (planned != null) anchor = planned;
         else if (fullscreen && fullNext != null && fullNext.music()) anchor = fullNext;
         reservePlanning = true;
-        rankNext(anchor, new ReservePlan(scope, excluded));
+        rankNext(anchor, new ReservePlan(scope, excluded, ready));
     }
 
     private void finishReservePlan(ReservePlan plan, ShelfItem song, FullRotation.Choice choice, String profile,
                                    String mode, String tile, DayPart mood) {
+        if (plan.token != reservePlanToken) return;
         reservePlanning = false;
         if (!plan.valid(tile, profile, mode)) return;
-        if (!reserveEligible(song) || plan.excluded.contains(feedId(song))) {
-            reserveMisses++;
-            scheduleReservePlan(20_000);
+        if (!reserveEligible(song) || plan.excluded.contains(feedId(song)) || !MusicVideoSearch.ready(song, false)) {
+            if (plan.ready < SongReserve.MIN_READY) feeds.music.requestIfLow(this, feeds, profile, mode);
+            scheduleReservePlan(SongReserve.refillDelay(plan.ready, ++reserveMisses));
             return;
         }
         reserveMisses = 0;
@@ -8205,7 +8265,7 @@ public class HomeActivity extends Activity implements Feeds.Listener {
         android.util.Log.i("HomeLauncher", "song reserve: planned=" + feedId(song) + " size=" + reserve.size());
         if (song.imageUrl != null) Images.get(this).prefetch(song.imageUrl, false);
         if (musicQueuePanel != null) renderMusicQueue();
-        if (!reserve.full()) scheduleReservePlan(8_000);
+        scheduleReservePlan(SongReserve.refillDelay(Math.min(SongReserve.SIZE, plan.ready + 1), 0));
     }
 
     /**
@@ -8221,7 +8281,8 @@ public class HomeActivity extends Activity implements Feeds.Listener {
         reservePlanToken++;
         reservePlanning = false;
         reserveMisses = 0;
-        scheduleReservePlan(6_000);
+        nextHeadRetryAt = 0;
+        scheduleReservePlan(2_000);
     }
 
     private void rankNext(final ShelfItem item, final ReservePlan plan) {
@@ -8230,7 +8291,8 @@ public class HomeActivity extends Activity implements Feeds.Listener {
         final String mode = activeMode(profile), currentId = feedId(item);
         final int request = fullNextRequest, generation = poolGeneration;
         // A ready next song protects playback while the reserve verifies a higher-ranked discovery.
-        final boolean verifyAhead = plan != null && fullscreen && fullNext != null;
+        final boolean verifyAhead = plan != null && plan.ready >= SongReserve.MIN_READY;
+        final boolean waitingForNext = manualNextWaiting;
         final boolean personalized = forYou();
         final boolean interview = artistInterview(item);
         final String artist = interview && item.youtubeSubject != null && interviewFollowUpToken == showToken ? MusicRules.artistKey(item.youtubeSubject) : "";
@@ -8252,7 +8314,7 @@ public class HomeActivity extends Activity implements Feeds.Listener {
                 long now = System.currentTimeMillis();
                 DayPart mood = rankingMood(profile, mode, now, music);
                 ModeTastes tastes = ModePrefs.tastes(HomeActivity.this, profile, mode);
-                if (music && (interview || channel != MusicSequence.Channel.DEFAULT || window.target.listeningMode())) {
+                if (music) {
                     Set<String> ids = new java.util.HashSet<>();
                     for (ShelfItem candidate : pool) ids.add(feedId(candidate));
                     for (ShelfItem candidate : feeds.musicItems(profile, mode))
@@ -8262,19 +8324,23 @@ public class HomeActivity extends Activity implements Feeds.Listener {
                 final String rotateGenre = music && !interview && channel == MusicSequence.Channel.DEFAULT
                         && context.song != null && (switchedToDefault || feed.full.defaultGenreChangeDue(context))
                         ? context.song.genre : "";
-                if (plan == null && music && !interview && rotateGenre.isEmpty() && !(personalized && feed.full.recoveringMusic(now))
+                if (plan == null && music && !interview && (rotateGenre.isEmpty() || waitingForNext)
+                        && (waitingForNext || !(personalized && feed.full.recoveringMusic(now)))
                         && takeReserved(feed, item, currentId, failed, tastes, tile, profile, mode,
                                 request, mood, window, now)) return;
                 AppPrefs.MusicLyrics lyrics = AppPrefs.musicLyrics(HomeActivity.this, profile);
                 for (ShelfItem candidate : pool) {
                     String id = feedId(candidate);
-                    if (artistInterview(candidate) || music && !stationAllows(candidate, channel, lyrics)
+                    if (artistInterview(candidate) || plan != null && !reserveEligible(candidate)
+                            || music && !stationAllows(candidate, channel, lyrics)
                             || !hasPreview(candidate) || currentId.equals(id) || failed.contains(id) || feed.vote(id) < 0
                             || music && (musicUnavailable(candidate) || !musicArtistAllowed(candidate, tastes))
                             || !ModeEffects.allowed(HomeActivity.this, tastes.avoid, candidate))
                         continue;
                     ForYou.Item feature = features(HomeActivity.this, candidate, tile, mood, true, profile, mode, tastes);
-                    if (music && !window.target.accepts(feature.song)) continue;
+                    if (music && (!window.target.accepts(feature.song)
+                            || candidate.mix() && window.target == MusicSequence.Target.PARTY
+                                && (!window.partyDj || !feature.djVisual))) continue;
                     candidates.add(feature);
                     videos.put(feature, candidate);
                 }
@@ -8371,6 +8437,7 @@ public class HomeActivity extends Activity implements Feeds.Listener {
                     for (ForYou.Item candidate : candidates) {
                         ShelfItem video = videos.get(candidate);
                         if (video == null || MusicVideoSearch.live(video)
+                                || plan != null && !reserveEligible(video)
                                 || video.mix() && (channel != MusicSequence.Channel.AMAPIANO
                                         || !MusicFeeds.mixDiscoveryEnabled(mode, tastes))
                                 || !video.mix() && (candidate.recording == null || context.recording != null
@@ -8412,7 +8479,7 @@ public class HomeActivity extends Activity implements Feeds.Listener {
                 final java.util.Set<String> excluded = music ? feed.dislikedVideos() : Collections.<String>emptySet();
                 if (plan != null) {
                     h.post(new Runnable() { @Override public void run() {
-                        if (!plan.valid(tile, profile, mode) || next == null || exhausted) {
+                        if (!plan.valid(tile, profile, mode) || next == null || exhausted && plan.ready >= SongReserve.MIN_READY) {
                             finishReservePlan(plan, null, choice, profile, mode, tile, mood);
                             return;
                         }
@@ -8560,7 +8627,13 @@ public class HomeActivity extends Activity implements Feeds.Listener {
             setFullNext(plan.generation == poolGeneration && resolved == plan.item
                     ? plan : plan.resolved(poolGeneration, resolved));
         }
-        if (window != null) scheduleReservePlan(found >= 0 ? 3_000 : 12_000);
+        if (window != null) {
+            if (found >= 0) {
+                reserveMisses = 0;
+                nextHeadRetryAt = 0;
+            } else feeds.music.requestIfLow(this, feeds, profile, mode);
+            scheduleReservePlan(SongReserve.refillDelay(found >= 0 ? 1 : 0, reserveMisses));
+        }
         if (fullNextRecovery != null) runFullNextRecovery();
         else if (musicHandoffToken == showToken && found >= 0 && resumed && pausedAt < 0 && !backdrop.playbackPaused()) {
             musicHandoffToken = -1;
@@ -9044,8 +9117,17 @@ public class HomeActivity extends Activity implements Feeds.Listener {
 
     private boolean stationAllows(ShelfItem item, MusicSequence.Channel station, MusicSequence.Target target) {
         if (!stationAllows(item, station, AppPrefs.musicLyrics(this, AppPrefs.currentId(this)))) return false;
+        if (target == MusicSequence.Target.PARTY && item.mix()) {
+            String profile = AppPrefs.currentId(this);
+            if (!partyDjAllowed(item, profile, activeMode(profile))) return false;
+        }
         if (!target.requiresEnergyMatch()) return true;
         return target.accepts(rotationFeatures(item, MusicRules.PACKAGE, DayPart.NEUTRAL).song);
+    }
+
+    private boolean partyDjAllowed(ShelfItem item, String profile, String mode) {
+        return item.mix() && MixRules.djVisual(item.title)
+                && ModePrefs.musicWindow(this, profile, mode, System.currentTimeMillis()).partyDj;
     }
 
     private boolean activeMusicVibeAllows(ShelfItem item) {
@@ -9381,16 +9463,24 @@ public class HomeActivity extends Activity implements Feeds.Listener {
         manualNextStartedAt = islandNow();
         measuredNextId = null;
         h.postDelayed(manualNextTimeout, 15_000);
-        noticeTitle.fastMorph(true, 0, 240);
-        island.put(Island.briefAlert(MANUAL_NEXT_STATUS, new Glyph(Glyph.TRACK_NEXT, null),
-                "Finding next track…", islandNow(), 30_000));
-        islandTick.run();
+        h.postDelayed(showManualNextSearch, 1_200);
     }
+
+    private final Runnable showManualNextSearch = new Runnable() {
+        @Override public void run() {
+            if (!manualNextWaiting || fullNext != null || nextTransition) return;
+            noticeTitle.fastMorph(true, 0, 240);
+            island.put(Island.briefAlert(MANUAL_NEXT_STATUS, new Glyph(Glyph.TRACK_NEXT, null),
+                    "Finding next track…", islandNow(), 30_000));
+            islandTick.run();
+        }
+    };
 
     private void clearManualNextStatus() {
         if (!manualNextWaiting) return;
         manualNextWaiting = false;
         h.removeCallbacks(manualNextTimeout);
+        h.removeCallbacks(showManualNextSearch);
         island.remove(MANUAL_NEXT_STATUS);
     }
 
@@ -10104,18 +10194,9 @@ public class HomeActivity extends Activity implements Feeds.Listener {
         MusicSequence.Target target = ModePrefs.musicWindow(this, profile, mode, now).target;
         SongReserve reserve = SongReservePrefs.load(this, ModeTastes.scope(profile, mode));
         reserve.prune(now, mood.name(), null);
-        List<ShelfItem> upcoming = new ArrayList<>();
-        if (fullNextPlan != null && fullNextPlan.matches(profile, mode, currentPkg)
-                && fullNext != null && stationAllows(fullNext, channel, target)) upcoming.add(fullNext);
-        for (SongReserve.Entry entry : reserve.entries()) {
-            if (upcoming.size() >= SongReserve.SIZE) break;
-            ShelfItem song = reserveSong(entry);
-            if (!stationAllows(song, channel, target) || musicUnavailable(song)
-                    || song.youtubeId == null || !musicLyricsAllowed(song)) continue;
-            boolean duplicate = sameQueueSong(current(), song);
-            for (ShelfItem existing : upcoming) duplicate |= sameQueueSong(existing, song);
-            if (!duplicate) upcoming.add(song);
-        }
+        List<ShelfItem> saved = new ArrayList<>();
+        for (SongReserve.Entry entry : reserve.entries()) saved.add(reserveSong(entry));
+        List<ShelfItem> upcoming = readyMusicQueue(profile, mode, saved, channel, target);
         if (panel.getChildCount() != 0 && sameQueueRows(queueTracks, upcoming)) {
             queueTracks = upcoming;
             return;
@@ -10165,7 +10246,7 @@ public class HomeActivity extends Activity implements Feeds.Listener {
             title.setTextSize(16);
             title.setTypeface(playerRegular, Typeface.BOLD);
             title.setEllipsize(android.text.TextUtils.TruncateAt.END);
-            title.setText(song.musicDisplayTitle(song.title));
+            title.setText(song.songDisplayTitle());
             labels.addView(title);
             if (!android.text.TextUtils.isEmpty(song.channelName)) {
                 TextView artist = timeLabel(playerRegular, 0xe0ffffff);
@@ -10187,6 +10268,27 @@ public class HomeActivity extends Activity implements Feeds.Listener {
             panel.addView(row, cardLayout);
             styleQueueCard(row, number - 2 == queueSelection);
         }
+    }
+
+    private boolean queueReady(ShelfItem song, MusicSequence.Channel station,
+                               MusicSequence.Target target, boolean liveDue) {
+        return song != null && song.music() && !musicUnavailable(song) && hasPreview(song)
+                && stationAllows(song, station, target) && musicPlaybackAllowed(song, liveDue);
+    }
+
+    private List<ShelfItem> readyMusicQueue(String profile, String mode, List<ShelfItem> reserve,
+                                            MusicSequence.Channel station, MusicSequence.Target target) {
+        List<ShelfItem> ready = new ArrayList<>();
+        if (fullNextPlan != null && fullNextPlan.matches(profile, mode, currentPkg)
+                && queueReady(fullNext, station, target, musicLiveCadence.due())) ready.add(fullNext);
+        for (ShelfItem song : reserve) {
+            if (ready.size() == SongReserve.SIZE) break;
+            if (!queueReady(song, station, target, false)) continue;
+            boolean duplicate = sameQueueSong(current(), song);
+            for (ShelfItem other : ready) duplicate |= sameQueueSong(other, song);
+            if (!duplicate) ready.add(song);
+        }
+        return ready;
     }
 
     private void playQueueSong(ShelfItem song) {
@@ -10244,7 +10346,7 @@ public class HomeActivity extends Activity implements Feeds.Listener {
         for (int i = 0; i < previous.size(); i++) {
             ShelfItem a = previous.get(i), b = next.get(i);
             if (!feedId(a).equals(feedId(b)) || !java.util.Objects.equals(a.channelName, b.channelName)
-                    || !java.util.Objects.equals(a.musicDisplayTitle(a.title), b.musicDisplayTitle(b.title))) return false;
+                    || !java.util.Objects.equals(a.songDisplayTitle(), b.songDisplayTitle())) return false;
         }
         return true;
     }

@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
 import java.util.List;
+import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 /** Classifies search results for a single recording. Watch-page checks are done by the caller. */
@@ -179,7 +180,7 @@ final class SongVideo {
         return "migos".equals(MusicRules.artistKey(artist)) ? "UC9YcTIQuhwgoOQqYMKYqW9A" : null;
     }
 
-    private static boolean official(AreaFinder.Video video, String artist, String channel) {
+    static boolean official(AreaFinder.Video video, String artist, String channel) {
         String known = knownOfficialChannel(artist);
         if (known != null && known.equals(video.channelId)) return true;
         if (channel != null && channel.equals(video.channelId)) return true;
@@ -221,10 +222,55 @@ final class SongVideo {
         return matches(upload, artist, title, verified);
     }
 
+    private static final Pattern CREDIT_SEPARATOR = Pattern.compile("\\s+[-–—|:]\\s+");
+    private static final Pattern CREDIT_JOIN = Pattern.compile("(?i)\\s*(?:,|&|\\+|\\band\\b|\\bx\\b)\\s*");
+
     private static boolean matches(String upload, String artist, String title, boolean trustedChannel) {
-        String normalized = SongMatch.normalize(upload);
-        return word(normalized, SongMatch.normalize(title))
-                && (trustedChannel || word(normalized, SongMatch.normalize(artist)));
+        String wanted = SongMatch.normalize(SongMatch.title(SongMatch.stripUpload(title), artist));
+        String creditedUpload = SongMatch.stripUpload(upload);
+        if (wanted.isEmpty() || MusicRules.artistKey(artist).isEmpty()) return false;
+        if (trustedChannel && wanted.equals(SongMatch.normalize(SongMatch.title(creditedUpload, "")))) return true;
+        String[] parts = CREDIT_SEPARATOR.split(creditedUpload, 2);
+        if (parts.length == 2) {
+            return creditMatches(parts[0], artist) && sameUploadTitle(parts[1], wanted)
+                    || creditMatches(parts[1], artist) && sameUploadTitle(parts[0], wanted);
+        }
+        // Some uploads omit the separator between the artist and song.
+        String owner = SongMatch.normalize(artist);
+        String normalized = SongMatch.normalize(SongMatch.title(creditedUpload, ""));
+        return normalized.equals(owner + " " + wanted);
+    }
+
+    private static boolean sameUploadTitle(String candidate, String wanted) {
+        return wanted.equals(SongMatch.normalize(SongMatch.title(SongMatch.stripUpload(candidate), "")));
+    }
+
+    private static final Pattern PIPE_PROMO = Pattern.compile(
+            "(?i)^(.+?)\\s+[-–—]\\s+(.+?)\\s*[\\[(]\\s*official\\s+(?:music\\s+)?video\\s*[\\])]\\s*\\|.+$");
+
+    static String[] collaborationDisplay(String title, String artist, String upload) {
+        if (title == null || artist == null) return null;
+        String source = upload == null ? title : upload;
+        Matcher promo = PIPE_PROMO.matcher(source.trim());
+        if (promo.matches() && (SongMatch.normalize(title).equals(SongMatch.normalize(source))
+                || sameUploadTitle(title, SongMatch.normalize(SongMatch.title(promo.group(2), "")))))
+            return new String[]{promo.group(2).trim(), promo.group(1).trim()};
+        String displayArtist = "kamo mphelaxx".equals(MusicRules.artistKey(artist)) ? "Kamo Mphela" : artist;
+        String raw = SongMatch.stripUpload(upload == null ? title : upload);
+        String[] parts = CREDIT_SEPARATOR.split(raw, 2);
+        if (parts.length != 2 || CREDIT_JOIN.split(parts[0]).length < 2
+                || !creditMatches(parts[0], displayArtist)) return null;
+        String wanted = SongMatch.normalize(SongMatch.title(SongMatch.stripUpload(title), displayArtist));
+        if (!sameUploadTitle(parts[1], wanted) && !sameUploadTitle(raw, wanted)) return null;
+        return new String[]{parts[1], parts[0]};
+    }
+
+    private static boolean creditMatches(String credit, String artist) {
+        String owner = MusicRules.artistKey(artist);
+        if (owner.equals(MusicRules.artistKey(credit))) return true;
+        for (String name : CREDIT_JOIN.split(credit))
+            if (owner.equals(MusicRules.artistKey(name))) return true;
+        return false;
     }
 
     static boolean fan(AreaFinder.Video video, String artist, String title, int songSeconds) {

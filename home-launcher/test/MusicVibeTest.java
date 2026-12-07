@@ -151,6 +151,15 @@ public final class MusicVibeTest {
         check(taste.score(rap, MORNING + MusicListening.SessionTaste.WINDOW_MS + 2) == 0,
                 "Session preference expires");
         taste.clear();
+        taste.record("artist|track", rap, .05, false, true, MORNING);
+        taste.record("other|track", soul, .8, false, false, MORNING + 1);
+        check(taste.score(rap, MORNING + 1) < 0, "An early skip reduces session affinity");
+        taste.record("artist|track", rap, .2, false, false, MORNING + 2);
+        check(taste.score(rap, MORNING + 2) < 0, "A short replay does not erase a skip");
+        taste.record("artist|track", rap, .95, false, false, MORNING + 3);
+        check(taste.score(rap, MORNING + 3) > 0, "A sustained replay can correct an earlier skip");
+        check(taste.changedSince(MORNING + 1, MORNING + 3), "Recheck the queue after the correction");
+        taste.clear();
         check(!taste.changedSince(0, MORNING + 2), "A new session has no inherited listening signals");
     }
 

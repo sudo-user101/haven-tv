@@ -300,6 +300,7 @@ final class FullRotation {
     private long lastEarlySkipAt;
 
     private final Set<String> skippedRecordings = new HashSet<>(), skippedArtists = new HashSet<>();
+    private final java.util.ArrayDeque<Long> skippedDjMixes = new java.util.ArrayDeque<>();
     private final Set<String> sessionMixes = new HashSet<>();
     private final Set<String> sessionIds = new HashSet<>(), sessionRecordings = new HashSet<>();
     private final ArrayDeque<ForYou.Item> recent = new ArrayDeque<>(), recentSongs = new ArrayDeque<>();
@@ -374,6 +375,7 @@ final class FullRotation {
         sessionTaste.clear();
         sessionRecordings.clear();
         sessionMixes.clear();
+        skippedDjMixes.clear();
         skippedRecordings.clear();
         skippedArtists.clear();
         clearMusicRecovery();
@@ -673,6 +675,10 @@ final class FullRotation {
             seen.skips++;
             seen.lastSkip = Math.max(seen.lastSkip, now);
             seen.skipTimes.addLast(now);
+            if (item.djVisual && playedMs < 60_000) {
+                skippedDjMixes.addLast(now);
+                if (skippedDjMixes.size() > 2) skippedDjMixes.removeFirst();
+            }
             musicFeedback(item, now, false, familiar);
             if (item.recording != null) {
                 if (playedMs > 0 && playedMs < EARLY_MUSIC_SKIP_MS) recordEarlyMusicSkip(item, now);
@@ -931,6 +937,8 @@ final class FullRotation {
             if (!ids.add(item.id) || !selectable(item, current)
                     || !dock && !secondChance && (!sequence || discovery != null) && sessionIds.contains(item.id)) continue;
             if (sequence && (item.song == null || item.mix && sessionMixes.contains(item.id))) continue;
+            if (target == MusicSequence.Target.PARTY && item.djVisual && skippedDjMixes.size() == 2
+                    && within(skippedDjMixes.peekFirst(), now, 2 * 3_600_000L)) continue;
             ForYou.Seen seen = feed.history.get(item.id);
             if (!dock && item.recording == null && recentSkips(seen, now) >= 3) continue;
             double base = feed.fullScore(item, now, personalized, scores);
@@ -974,6 +982,8 @@ final class FullRotation {
             boolean diverse = item.recording != null || !sameParent(item, current) && ForYou.diverse(item, current, recent);
             if (sequence) {
                 base += target.fit(item.song.band) + MusicSequence.transition(previous, item.song);
+                if (target == MusicSequence.Target.PARTY)
+                    base += MusicSequence.partyEnergyBias(item.song.band, now);
                 if (current != null)
                     base += MusicSequence.coupleTransition(current.coupleSources, item.coupleSources,
                             previous, item.song, target);

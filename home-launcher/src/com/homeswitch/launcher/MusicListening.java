@@ -52,7 +52,11 @@ final class MusicListening {
                 @Override public boolean test(Signal signal) { return now - signal.at >= WINDOW_MS; }
             });
             Signal existing = signals.get(recording);
-            if (existing != null) return;
+            // One vote per recording. A successful replay can correct an earlier skip.
+            if (existing != null) {
+                if (existing.weight >= 0 || skip) return;
+                signals.remove(recording);
+            }
             signals.put(recording, new Signal(song, skip ? -.45 : liked ? 1 : .65, now));
             if (signals.size() > 5) signals.remove(signals.keySet().iterator().next());
         }

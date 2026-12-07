@@ -82,7 +82,11 @@ final class ModePrefs {
     }
 
     static void listeningMode(Context c, String profile, String mode, ListeningMode selection) {
-        prefs(c, profile).edit().putString(mode + ".listeningMode", selection.name()).apply();
+        android.content.SharedPreferences preferences = prefs(c, profile);
+        if (selection == listeningMode(c, profile, mode)
+                && preferences.contains(mode + ".listeningModeSince")) return;
+        preferences.edit().putString(mode + ".listeningMode", selection.name())
+                .putLong(mode + ".listeningModeSince", System.currentTimeMillis()).apply();
     }
 
     static MusicSequence.Channel channel(Context c, String profile, String mode) {
@@ -97,6 +101,8 @@ final class ModePrefs {
 
     static MusicSequence.Window musicWindow(Context c, String profile, String mode, long now) {
         ListeningMode selection = listeningMode(c, profile, mode);
+        if (selection == ListeningMode.PARTY)
+            return MusicSequence.partyWindow(now, prefs(c, profile).getLong(mode + ".listeningModeSince", 0));
         if (selection != ListeningMode.AUTO)
             return new MusicSequence.Window(MusicSequence.day(now), MusicSequence.Target.valueOf(selection.name()));
         boolean windDown = musicMood(c, profile, mode, tastes(c, profile, mode), now) == DayPart.WIND_DOWN;
